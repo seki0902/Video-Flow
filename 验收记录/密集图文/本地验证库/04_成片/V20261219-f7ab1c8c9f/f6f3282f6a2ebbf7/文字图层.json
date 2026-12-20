@@ -1,0 +1,8615 @@
+[
+  [
+    {
+      "role": "title",
+      "text": "留学生实习申请",
+      "rect": [
+        316,
+        66,
+        764,
+        130
+      ],
+      "n": 64,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "title",
+      "text": "准备清单与进度表",
+      "rect": [
+        284,
+        154,
+        796,
+        217
+      ],
+      "n": 64,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "确定目标岗位（选岗与规划）",
+      "rect": [
+        45,
+        295,
+        435,
+        325
+      ],
+      "n": 30,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        337,
+        190,
+        367
+      ],
+      "n": 29,
+      "ink": "#d42329",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第1项",
+      "rect": [
+        190,
+        338,
+        265,
+        366
+      ],
+      "n": 29,
+      "ink": "#ce7028",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：先挑出最感兴趣的岗位，",
+      "rect": [
+        45,
+        379,
+        509,
+        409
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "写下你希望在实习中学到什么。再对",
+      "rect": [
+        45,
+        421,
+        509,
+        450
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "照日常工作，看看自己是否愿意长期",
+      "rect": [
+        45,
+        464,
+        509,
+        492
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "做这些事。",
+      "rect": [
+        45,
+        505,
+        190,
+        534
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "整理职位要求（选岗与规划）",
+      "rect": [
+        564,
+        295,
+        954,
+        325
+      ],
+      "n": 30,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        337,
+        709,
+        367
+      ],
+      "n": 29,
+      "ink": "#d42329",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第2项",
+      "rect": [
+        709,
+        338,
+        784,
+        366
+      ],
+      "n": 29,
+      "ink": "#ce7028",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：把工作内容、必备条件和",
+      "rect": [
+        564,
+        380,
+        1028,
+        408
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "加分项分开标记。每个要求旁边写一",
+      "rect": [
+        564,
+        421,
+        1028,
+        450
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "段能说明你做过类似事情的项目经历",
+      "rect": [
+        564,
+        463,
+        1028,
+        492
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "。",
+      "rect": [
+        564,
+        516,
+        593,
+        524
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "列出时间安排（选岗与规划）",
+      "rect": [
+        45,
+        655,
+        435,
+        685
+      ],
+      "n": 30,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        697,
+        190,
+        727
+      ],
+      "n": 29,
+      "ink": "#d42329",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第3项",
+      "rect": [
+        190,
+        698,
+        265,
+        726
+      ],
+      "n": 29,
+      "ink": "#ce7028",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：把课程、考试和返程计划",
+      "rect": [
+        45,
+        740,
+        509,
+        768
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "放到同一张日历里。确认最早能到岗",
+      "rect": [
+        45,
+        781,
+        509,
+        810
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "的日期、每周可工作的天数和实习周",
+      "rect": [
+        45,
+        823,
+        509,
+        852
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "期。",
+      "rect": [
+        45,
+        866,
+        103,
+        893
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "筛选投递渠道（选岗与规划）",
+      "rect": [
+        564,
+        655,
+        954,
+        685
+      ],
+      "n": 30,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        697,
+        709,
+        727
+      ],
+      "n": 29,
+      "ink": "#d42329",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第4项",
+      "rect": [
+        709,
+        698,
+        784,
+        726
+      ],
+      "n": 29,
+      "ink": "#ce7028",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：优先查看企业官网与学校",
+      "rect": [
+        564,
+        739,
+        1028,
+        768
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "就业中心，收藏原始公告。记录信息",
+      "rect": [
+        564,
+        781,
+        1028,
+        810
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "来源和查看时间，申请前再核对一次",
+      "rect": [
+        564,
+        823,
+        1028,
+        853
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "。",
+      "rect": [
+        564,
+        876,
+        593,
+        884
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "核对申请材料（选岗与规划）",
+      "rect": [
+        45,
+        1015,
+        435,
+        1045
+      ],
+      "n": 30,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        1057,
+        190,
+        1087
+      ],
+      "n": 29,
+      "ink": "#d42329",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第5项",
+      "rect": [
+        190,
+        1058,
+        265,
+        1086
+      ],
+      "n": 29,
+      "ink": "#ce7028",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：逐项对照申请页面，标明",
+      "rect": [
+        45,
+        1099,
+        509,
+        1128
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "哪些材料需要翻译、盖章或提前预约",
+      "rect": [
+        45,
+        1141,
+        509,
+        1171
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "。提交前重新下载附件，确认文件可",
+      "rect": [
+        45,
+        1182,
+        509,
+        1213
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "打开。",
+      "rect": [
+        45,
+        1226,
+        132,
+        1253
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "记录截止日期（选岗与规划）",
+      "rect": [
+        564,
+        1015,
+        954,
+        1045
+      ],
+      "n": 30,
+      "ink": "#024397",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        1057,
+        709,
+        1087
+      ],
+      "n": 29,
+      "ink": "#d42329",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第6项",
+      "rect": [
+        709,
+        1058,
+        784,
+        1086
+      ],
+      "n": 29,
+      "ink": "#ce7028",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：记下公告里的截止时间和",
+      "rect": [
+        564,
+        1099,
+        1028,
+        1128
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "时区，给自己留出整理材料的余量。",
+      "rect": [
+        564,
+        1141,
+        1028,
+        1170
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "遇到滚动招聘，按自己的准备进度尽",
+      "rect": [
+        564,
+        1183,
+        1028,
+        1212
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "早安排。",
+      "rect": [
+        564,
+        1225,
+        680,
+        1254
+      ],
+      "n": 29,
+      "ink": "#151801",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "footer",
+      "text": "* 仅为个人练习示例",
+      "rect": [
+        440,
+        1398,
+        641,
+        1421
+      ],
+      "n": 23,
+      "ink": "#929292",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "caption",
+      "text": "实习申请从哪里开始",
+      "rect": [
+        306,
+        952,
+        774,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 0.0,
+      "until": 1.9666666666666666
+    },
+    {
+      "role": "caption",
+      "text": "先整理自己的目标",
+      "rect": [
+        332,
+        953,
+        748,
+        1003
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 1.9666666666666666,
+      "until": 2.1333333333333333
+    }
+  ],
+  [
+    {
+      "role": "title",
+      "text": "留学生实习申请",
+      "rect": [
+        316,
+        66,
+        764,
+        130
+      ],
+      "n": 64,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "title",
+      "text": "准备清单与进度表",
+      "rect": [
+        284,
+        154,
+        796,
+        217
+      ],
+      "n": 64,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "整理项目经历（材料与作品）",
+      "rect": [
+        45,
+        295,
+        435,
+        324
+      ],
+      "n": 30,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        337,
+        190,
+        367
+      ],
+      "n": 29,
+      "ink": "#d5272c",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第7项",
+      "rect": [
+        190,
+        338,
+        265,
+        366
+      ],
+      "n": 29,
+      "ink": "#cb712c",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：挑一个你能讲清楚的项目",
+      "rect": [
+        45,
+        379,
+        509,
+        409
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "，分别写出当时的目标、你负责的环",
+      "rect": [
+        45,
+        421,
+        509,
+        451
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "节、遇到的困难和最后交付的成果。",
+      "rect": [
+        45,
+        463,
+        509,
+        492
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "提炼工作成果（材料与作品）",
+      "rect": [
+        564,
+        295,
+        954,
+        324
+      ],
+      "n": 30,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        337,
+        709,
+        367
+      ],
+      "n": 29,
+      "ink": "#d5272c",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第8项",
+      "rect": [
+        709,
+        338,
+        784,
+        366
+      ],
+      "n": 29,
+      "ink": "#cb712c",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：把改善前后的情况放在一",
+      "rect": [
+        564,
+        379,
+        1028,
+        408
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "起，查找能支持结果的项目记录。没",
+      "rect": [
+        564,
+        421,
+        1028,
+        450
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "有可靠数字时，用具体交付物说明贡",
+      "rect": [
+        564,
+        463,
+        1028,
+        492
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "献。",
+      "rect": [
+        564,
+        506,
+        622,
+        534
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "精简简历内容（材料与作品）",
+      "rect": [
+        45,
+        655,
+        435,
+        685
+      ],
+      "n": 30,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        697,
+        190,
+        727
+      ],
+      "n": 29,
+      "ink": "#d5272c",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第9项",
+      "rect": [
+        190,
+        698,
+        265,
+        726
+      ],
+      "n": 29,
+      "ink": "#cb712c",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：先保留最贴近岗位的两三",
+      "rect": [
+        45,
+        739,
+        509,
+        769
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "段经历，删去重复的职责说明。每段",
+      "rect": [
+        45,
+        781,
+        509,
+        811
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "开头都让读者知道你实际做了什么。",
+      "rect": [
+        45,
+        824,
+        509,
+        852
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "准备作品说明（材料与作品）",
+      "rect": [
+        564,
+        655,
+        954,
+        685
+      ],
+      "n": 30,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        697,
+        709,
+        727
+      ],
+      "n": 29,
+      "ink": "#d5272c",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第10项",
+      "rect": [
+        709,
+        698,
+        801,
+        726
+      ],
+      "n": 29,
+      "ink": "#cb712c",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：每个案例先放结论，再简",
+      "rect": [
+        564,
+        739,
+        1028,
+        768
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "述设计选择和修改过程。分享作品前",
+      "rect": [
+        564,
+        782,
+        1028,
+        810
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "核对权限，移除客户资料和内部数据",
+      "rect": [
+        564,
+        823,
+        1028,
+        853
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "。",
+      "rect": [
+        564,
+        876,
+        593,
+        884
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "检查英文表达（材料与作品）",
+      "rect": [
+        45,
+        1021,
+        435,
+        1050
+      ],
+      "n": 30,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        1063,
+        190,
+        1093
+      ],
+      "n": 29,
+      "ink": "#d5272c",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第11项",
+      "rect": [
+        190,
+        1064,
+        282,
+        1092
+      ],
+      "n": 29,
+      "ink": "#cb712c",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：统一岗位名称、动词时态",
+      "rect": [
+        45,
+        1106,
+        509,
+        1134
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "和日期格式。试着大声读一遍，把不",
+      "rect": [
+        45,
+        1147,
+        509,
+        1176
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "自然的长句拆开，保留必要的专业术",
+      "rect": [
+        45,
+        1189,
+        509,
+        1219
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "语。",
+      "rect": [
+        45,
+        1232,
+        103,
+        1259
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "核对联系方式（材料与作品）",
+      "rect": [
+        564,
+        1021,
+        954,
+        1050
+      ],
+      "n": 30,
+      "ink": "#054293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        1063,
+        709,
+        1093
+      ],
+      "n": 29,
+      "ink": "#d5272c",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第12项",
+      "rect": [
+        709,
+        1064,
+        801,
+        1092
+      ],
+      "n": 29,
+      "ink": "#cb712c",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：从导出的文件里复制邮箱",
+      "rect": [
+        564,
+        1105,
+        1028,
+        1135
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "和作品链接，逐个测试。确认手机号",
+      "rect": [
+        564,
+        1147,
+        1028,
+        1176
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "带有正确的区号，并检查邮箱剩余空",
+      "rect": [
+        564,
+        1189,
+        1028,
+        1218
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "间。",
+      "rect": [
+        564,
+        1232,
+        622,
+        1260
+      ],
+      "n": 29,
+      "ink": "#181903",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "footer",
+      "text": "* 仅为个人练习示例",
+      "rect": [
+        440,
+        1398,
+        641,
+        1421
+      ],
+      "n": 23,
+      "ink": "#929292",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "caption",
+      "text": "先整理自己的目标",
+      "rect": [
+        332,
+        953,
+        748,
+        1003
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 0.0,
+      "until": 1.6666666666666667
+    },
+    {
+      "role": "caption",
+      "text": "再把经历写清楚",
+      "rect": [
+        358,
+        952,
+        722,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 1.6666666666666667,
+      "until": 2.8
+    }
+  ],
+  [
+    {
+      "role": "title",
+      "text": "留学生实习申请",
+      "rect": [
+        316,
+        66,
+        764,
+        130
+      ],
+      "n": 64,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "title",
+      "text": "准备清单与进度表",
+      "rect": [
+        284,
+        154,
+        796,
+        217
+      ],
+      "n": 64,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "练习自我介绍（面试与复盘）",
+      "rect": [
+        45,
+        295,
+        435,
+        324
+      ],
+      "n": 30,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        337,
+        190,
+        367
+      ],
+      "n": 29,
+      "ink": "#d1252b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第13项",
+      "rect": [
+        190,
+        338,
+        282,
+        366
+      ],
+      "n": 29,
+      "ink": "#cd712b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：准备一段简短的开场，说",
+      "rect": [
+        45,
+        379,
+        509,
+        408
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "明申请方向、相关经历和兴趣来源。",
+      "rect": [
+        45,
+        421,
+        509,
+        450
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "选一件最有代表性的事作为后续话题",
+      "rect": [
+        45,
+        463,
+        509,
+        492
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "。",
+      "rect": [
+        45,
+        516,
+        74,
+        524
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "整理面试案例（面试与复盘）",
+      "rect": [
+        564,
+        295,
+        954,
+        324
+      ],
+      "n": 30,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        337,
+        709,
+        367
+      ],
+      "n": 29,
+      "ink": "#d1252b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第14项",
+      "rect": [
+        709,
+        338,
+        801,
+        366
+      ],
+      "n": 29,
+      "ink": "#cd712b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：分别准备一次团队合作",
+      "rect": [
+        564,
+        380,
+        999,
+        408
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "、一次独立判断和一次失误复盘。",
+      "rect": [
+        564,
+        421,
+        999,
+        451
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习区分团队的成果和你自己负责",
+      "rect": [
+        564,
+        463,
+        999,
+        493
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "的部分。",
+      "rect": [
+        564,
+        505,
+        680,
+        534
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "模拟常见问题（面试与复盘）",
+      "rect": [
+        45,
+        655,
+        435,
+        685
+      ],
+      "n": 30,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        697,
+        190,
+        727
+      ],
+      "n": 29,
+      "ink": "#d1252b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第15项",
+      "rect": [
+        190,
+        698,
+        282,
+        726
+      ],
+      "n": 29,
+      "ink": "#cd712b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：请同学围绕简历追问具体",
+      "rect": [
+        45,
+        739,
+        509,
+        768
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "细节。遇到没做过的事情，先说明经",
+      "rect": [
+        45,
+        781,
+        509,
+        810
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "验边界，再讲自己会怎样着手解决。",
+      "rect": [
+        45,
+        823,
+        509,
+        852
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "练习英文问答（面试与复盘）",
+      "rect": [
+        564,
+        655,
+        954,
+        684
+      ],
+      "n": 30,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        697,
+        709,
+        727
+      ],
+      "n": 29,
+      "ink": "#d1252b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第16项",
+      "rect": [
+        709,
+        698,
+        801,
+        726
+      ],
+      "n": 29,
+      "ink": "#cd712b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：用英文介绍一个熟悉的",
+      "rect": [
+        564,
+        739,
+        999,
+        769
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "项目，先讲目的和结果，再解释方",
+      "rect": [
+        564,
+        781,
+        999,
+        810
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "法。提前练习常用词的发音和简洁",
+      "rect": [
+        564,
+        823,
+        999,
+        853
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "的过渡句。",
+      "rect": [
+        564,
+        865,
+        709,
+        894
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "准备反问清单（面试与复盘）",
+      "rect": [
+        45,
+        1012,
+        435,
+        1042
+      ],
+      "n": 30,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        45,
+        1054,
+        190,
+        1084
+      ],
+      "n": 29,
+      "ink": "#d1252b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第17项",
+      "rect": [
+        190,
+        1055,
+        282,
+        1083
+      ],
+      "n": 29,
+      "ink": "#cd712b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：围绕团队协作、实习任务",
+      "rect": [
+        45,
+        1096,
+        509,
+        1125
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "和反馈方式准备问题。面试前浏览公",
+      "rect": [
+        45,
+        1138,
+        509,
+        1167
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "开资料，把已经有明确答案的问题划",
+      "rect": [
+        45,
+        1180,
+        509,
+        1210
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "掉。",
+      "rect": [
+        45,
+        1222,
+        103,
+        1251
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_title",
+      "text": "记录面试复盘（面试与复盘）",
+      "rect": [
+        564,
+        1012,
+        954,
+        1041
+      ],
+      "n": 30,
+      "ink": "#064293",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_label",
+      "text": "准备顺序：",
+      "rect": [
+        564,
+        1054,
+        709,
+        1084
+      ],
+      "n": 29,
+      "ink": "#d1252b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_meta",
+      "text": "第18项",
+      "rect": [
+        709,
+        1055,
+        801,
+        1083
+      ],
+      "n": 29,
+      "ink": "#cd712b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习内容：结束后趁记忆清晰记下",
+      "rect": [
+        564,
+        1096,
+        999,
+        1125
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "问题、回答和卡住的位置。下一次",
+      "rect": [
+        564,
+        1138,
+        999,
+        1167
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "练习只选一个具体问题，改写答案",
+      "rect": [
+        564,
+        1181,
+        999,
+        1209
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "card_body",
+      "text": "再试一遍。",
+      "rect": [
+        564,
+        1223,
+        709,
+        1251
+      ],
+      "n": 29,
+      "ink": "#1a1c04",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "footer",
+      "text": "* 仅为个人练习示例",
+      "rect": [
+        440,
+        1398,
+        641,
+        1421
+      ],
+      "n": 23,
+      "ink": "#929292",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "caption",
+      "text": "再把经历写清楚",
+      "rect": [
+        358,
+        952,
+        722,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 0.0,
+      "until": 1.4333333333333333
+    },
+    {
+      "role": "caption",
+      "text": "模拟面试练表达",
+      "rect": [
+        358,
+        952,
+        722,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 1.4333333333333333,
+      "until": 2.966666666666667
+    }
+  ],
+  [
+    {
+      "role": "title",
+      "text": "实习申请准备进度汇总",
+      "rect": [
+        340,
+        6,
+        740,
+        46
+      ],
+      "n": 40,
+      "ink": "#a50a00",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "阶段",
+      "rect": [
+        27,
+        61,
+        59,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "任务编号",
+      "rect": [
+        165,
+        60,
+        229,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "准备事项",
+      "rect": [
+        277,
+        61,
+        341,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "计划日",
+      "rect": [
+        443,
+        60,
+        491,
+        79
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "进度",
+      "rect": [
+        577,
+        61,
+        609,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "优先级",
+      "rect": [
+        678,
+        60,
+        726,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "核对重点",
+      "rect": [
+        771,
+        61,
+        835,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "column",
+      "text": "备注",
+      "rect": [
+        972,
+        61,
+        1004,
+        78
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyhbd.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        91,
+        91,
+        106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 01",
+      "rect": [
+        165,
+        91,
+        220,
+        106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "确定目标岗位",
+      "rect": [
+        277,
+        91,
+        373,
+        106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第1天",
+      "rect": [
+        443,
+        91,
+        484,
+        106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        91,
+        625,
+        106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        91,
+        694,
+        106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        91,
+        883,
+        107
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        91,
+        1004,
+        107
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        114,
+        91,
+        129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 02",
+      "rect": [
+        165,
+        114,
+        220,
+        129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理职位要求",
+      "rect": [
+        277,
+        114,
+        373,
+        130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第1天",
+      "rect": [
+        443,
+        114,
+        484,
+        129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        113,
+        625,
+        130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        115,
+        694,
+        129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        114,
+        883,
+        130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        114,
+        1004,
+        130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        138,
+        91,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 03",
+      "rect": [
+        165,
+        138,
+        220,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "列出时间安排",
+      "rect": [
+        277,
+        137,
+        373,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第1天",
+      "rect": [
+        443,
+        138,
+        484,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        138,
+        625,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        138,
+        694,
+        152
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        137,
+        883,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        137,
+        1004,
+        153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        161,
+        91,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 04",
+      "rect": [
+        165,
+        161,
+        221,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "筛选投递渠道",
+      "rect": [
+        277,
+        160,
+        373,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第2天",
+      "rect": [
+        443,
+        161,
+        484,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        161,
+        625,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        161,
+        694,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        160,
+        883,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        160,
+        1004,
+        176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        184,
+        91,
+        199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 05",
+      "rect": [
+        165,
+        184,
+        220,
+        199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "核对申请材料",
+      "rect": [
+        277,
+        184,
+        373,
+        199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第2天",
+      "rect": [
+        443,
+        184,
+        484,
+        199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        183,
+        625,
+        200
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        185,
+        694,
+        199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        184,
+        883,
+        200
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        184,
+        1004,
+        200
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        207,
+        91,
+        222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 06",
+      "rect": [
+        165,
+        207,
+        220,
+        222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录截止日期",
+      "rect": [
+        277,
+        207,
+        373,
+        223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第2天",
+      "rect": [
+        443,
+        207,
+        484,
+        222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        207,
+        625,
+        222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        208,
+        694,
+        222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        207,
+        883,
+        223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        207,
+        1004,
+        223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        231,
+        91,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 07",
+      "rect": [
+        165,
+        231,
+        220,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理项目经历",
+      "rect": [
+        277,
+        231,
+        373,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第3天",
+      "rect": [
+        443,
+        231,
+        484,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        231,
+        625,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        231,
+        694,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        230,
+        883,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        230,
+        1004,
+        246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        254,
+        91,
+        269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 08",
+      "rect": [
+        165,
+        254,
+        220,
+        269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "提炼工作成果",
+      "rect": [
+        277,
+        253,
+        373,
+        269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第3天",
+      "rect": [
+        443,
+        254,
+        484,
+        269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        253,
+        625,
+        270
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        254,
+        694,
+        268
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        253,
+        883,
+        269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        253,
+        1004,
+        269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        277,
+        91,
+        292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 09",
+      "rect": [
+        165,
+        277,
+        220,
+        292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "精简简历内容",
+      "rect": [
+        277,
+        277,
+        373,
+        293
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第3天",
+      "rect": [
+        443,
+        277,
+        484,
+        292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        277,
+        625,
+        292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        278,
+        694,
+        292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        277,
+        883,
+        293
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        277,
+        1004,
+        293
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        300,
+        91,
+        315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 10",
+      "rect": [
+        165,
+        300,
+        220,
+        315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备作品说明",
+      "rect": [
+        277,
+        300,
+        373,
+        316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第4天",
+      "rect": [
+        443,
+        300,
+        484,
+        315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        300,
+        625,
+        315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        300,
+        694,
+        315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        300,
+        883,
+        316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        300,
+        1004,
+        316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        324,
+        91,
+        339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 11",
+      "rect": [
+        165,
+        324,
+        220,
+        339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "检查英文表达",
+      "rect": [
+        277,
+        323,
+        373,
+        340
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第4天",
+      "rect": [
+        443,
+        324,
+        484,
+        339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        323,
+        625,
+        340
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        324,
+        694,
+        338
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        323,
+        883,
+        339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        323,
+        1004,
+        339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        347,
+        91,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 12",
+      "rect": [
+        165,
+        347,
+        220,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "核对联系方式",
+      "rect": [
+        277,
+        346,
+        373,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第4天",
+      "rect": [
+        443,
+        347,
+        484,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        347,
+        625,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        347,
+        694,
+        361
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        346,
+        883,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        346,
+        1004,
+        362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        370,
+        91,
+        386
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 13",
+      "rect": [
+        165,
+        370,
+        220,
+        385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "练习自我介绍",
+      "rect": [
+        277,
+        370,
+        373,
+        386
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第5天",
+      "rect": [
+        443,
+        370,
+        484,
+        385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        370,
+        625,
+        385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        370,
+        694,
+        385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        370,
+        883,
+        386
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        370,
+        1004,
+        386
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        393,
+        91,
+        409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 14",
+      "rect": [
+        165,
+        393,
+        221,
+        408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理面试案例",
+      "rect": [
+        277,
+        392,
+        373,
+        409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第5天",
+      "rect": [
+        443,
+        393,
+        484,
+        408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        392,
+        625,
+        409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        394,
+        694,
+        408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        393,
+        883,
+        409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        393,
+        1004,
+        409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        416,
+        91,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 15",
+      "rect": [
+        165,
+        417,
+        220,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "模拟常见问题",
+      "rect": [
+        277,
+        416,
+        373,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第5天",
+      "rect": [
+        443,
+        417,
+        484,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        417,
+        625,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        417,
+        694,
+        431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        416,
+        883,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        416,
+        1004,
+        432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        439,
+        91,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 16",
+      "rect": [
+        165,
+        440,
+        220,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "练习英文问答",
+      "rect": [
+        277,
+        439,
+        373,
+        456
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第6天",
+      "rect": [
+        443,
+        440,
+        484,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        440,
+        625,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        440,
+        694,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        439,
+        883,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        439,
+        1004,
+        455
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        463,
+        91,
+        479
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 17",
+      "rect": [
+        165,
+        463,
+        220,
+        478
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备反问清单",
+      "rect": [
+        277,
+        463,
+        373,
+        479
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第6天",
+      "rect": [
+        443,
+        463,
+        484,
+        478
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        462,
+        625,
+        479
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        464,
+        694,
+        478
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        463,
+        883,
+        479
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        463,
+        1004,
+        479
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        486,
+        91,
+        502
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 18",
+      "rect": [
+        165,
+        486,
+        220,
+        501
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录面试复盘",
+      "rect": [
+        277,
+        486,
+        373,
+        501
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第6天",
+      "rect": [
+        443,
+        486,
+        484,
+        501
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        486,
+        625,
+        501
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        487,
+        694,
+        501
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "初稿与资料来源",
+      "rect": [
+        771,
+        486,
+        883,
+        502
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        486,
+        1004,
+        502
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        510,
+        91,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 19",
+      "rect": [
+        165,
+        510,
+        220,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "确定目标岗位",
+      "rect": [
+        277,
+        510,
+        373,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第7天",
+      "rect": [
+        443,
+        510,
+        484,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        510,
+        625,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        510,
+        694,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        509,
+        883,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        509,
+        1004,
+        525
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        533,
+        91,
+        548
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 20",
+      "rect": [
+        165,
+        533,
+        220,
+        548
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理职位要求",
+      "rect": [
+        277,
+        532,
+        373,
+        548
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第7天",
+      "rect": [
+        443,
+        533,
+        484,
+        548
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        532,
+        625,
+        549
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        533,
+        694,
+        547
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        532,
+        883,
+        548
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        532,
+        1004,
+        548
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        556,
+        91,
+        571
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 21",
+      "rect": [
+        165,
+        556,
+        220,
+        571
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "列出时间安排",
+      "rect": [
+        277,
+        556,
+        373,
+        572
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第7天",
+      "rect": [
+        443,
+        556,
+        484,
+        571
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        556,
+        625,
+        571
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        557,
+        694,
+        571
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        556,
+        883,
+        572
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        556,
+        1004,
+        572
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        579,
+        91,
+        594
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 22",
+      "rect": [
+        165,
+        579,
+        220,
+        594
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "筛选投递渠道",
+      "rect": [
+        277,
+        579,
+        373,
+        595
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第8天",
+      "rect": [
+        443,
+        579,
+        484,
+        594
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        579,
+        625,
+        594
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        579,
+        694,
+        594
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        579,
+        883,
+        595
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        579,
+        1004,
+        595
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        603,
+        91,
+        618
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 23",
+      "rect": [
+        165,
+        603,
+        220,
+        618
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "核对申请材料",
+      "rect": [
+        277,
+        603,
+        373,
+        618
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第8天",
+      "rect": [
+        443,
+        603,
+        484,
+        618
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        602,
+        625,
+        619
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        603,
+        694,
+        617
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        602,
+        883,
+        618
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        602,
+        1004,
+        618
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        626,
+        91,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 24",
+      "rect": [
+        165,
+        626,
+        221,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录截止日期",
+      "rect": [
+        277,
+        625,
+        373,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第8天",
+      "rect": [
+        443,
+        626,
+        484,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        626,
+        625,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        626,
+        694,
+        640
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        625,
+        883,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        625,
+        1004,
+        641
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        649,
+        91,
+        664
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 25",
+      "rect": [
+        165,
+        649,
+        220,
+        664
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理项目经历",
+      "rect": [
+        277,
+        649,
+        373,
+        664
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第9天",
+      "rect": [
+        443,
+        649,
+        484,
+        664
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        649,
+        625,
+        664
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        649,
+        694,
+        664
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        649,
+        883,
+        665
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        649,
+        1004,
+        665
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        672,
+        91,
+        687
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 26",
+      "rect": [
+        165,
+        672,
+        220,
+        687
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "提炼工作成果",
+      "rect": [
+        277,
+        672,
+        373,
+        688
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第9天",
+      "rect": [
+        443,
+        672,
+        484,
+        687
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        671,
+        625,
+        688
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        673,
+        694,
+        687
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        672,
+        883,
+        688
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        672,
+        1004,
+        688
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        696,
+        91,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 27",
+      "rect": [
+        165,
+        696,
+        220,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "精简简历内容",
+      "rect": [
+        277,
+        695,
+        373,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第9天",
+      "rect": [
+        443,
+        696,
+        484,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        696,
+        625,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        696,
+        694,
+        710
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        695,
+        883,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        695,
+        1004,
+        711
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        719,
+        91,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 28",
+      "rect": [
+        165,
+        719,
+        220,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备作品说明",
+      "rect": [
+        277,
+        718,
+        373,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第10天",
+      "rect": [
+        443,
+        719,
+        493,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        719,
+        625,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        719,
+        694,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        718,
+        883,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        718,
+        1004,
+        734
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        742,
+        91,
+        757
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 29",
+      "rect": [
+        165,
+        742,
+        220,
+        757
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "检查英文表达",
+      "rect": [
+        277,
+        741,
+        373,
+        758
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第10天",
+      "rect": [
+        443,
+        742,
+        493,
+        757
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        741,
+        625,
+        758
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        743,
+        694,
+        757
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        742,
+        883,
+        758
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        742,
+        1004,
+        758
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        765,
+        91,
+        780
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 30",
+      "rect": [
+        165,
+        765,
+        220,
+        780
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "核对联系方式",
+      "rect": [
+        277,
+        765,
+        373,
+        781
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第10天",
+      "rect": [
+        443,
+        765,
+        493,
+        780
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        765,
+        625,
+        780
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        766,
+        694,
+        780
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        765,
+        883,
+        781
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        765,
+        1004,
+        781
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        788,
+        91,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 31",
+      "rect": [
+        165,
+        789,
+        220,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "练习自我介绍",
+      "rect": [
+        277,
+        788,
+        373,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第11天",
+      "rect": [
+        443,
+        789,
+        493,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        789,
+        625,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        789,
+        694,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        788,
+        883,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        788,
+        1004,
+        804
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        811,
+        91,
+        827
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 32",
+      "rect": [
+        165,
+        812,
+        220,
+        827
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理面试案例",
+      "rect": [
+        277,
+        811,
+        373,
+        828
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第11天",
+      "rect": [
+        443,
+        812,
+        493,
+        827
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        811,
+        625,
+        828
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        812,
+        694,
+        826
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        811,
+        883,
+        827
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        811,
+        1004,
+        827
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        835,
+        91,
+        851
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 33",
+      "rect": [
+        165,
+        835,
+        220,
+        850
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "模拟常见问题",
+      "rect": [
+        277,
+        835,
+        373,
+        851
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第11天",
+      "rect": [
+        443,
+        835,
+        493,
+        850
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        835,
+        625,
+        850
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        836,
+        694,
+        850
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        835,
+        883,
+        851
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        835,
+        1004,
+        851
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        858,
+        91,
+        874
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 34",
+      "rect": [
+        165,
+        858,
+        221,
+        873
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "练习英文问答",
+      "rect": [
+        277,
+        857,
+        373,
+        874
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第12天",
+      "rect": [
+        443,
+        858,
+        493,
+        873
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        858,
+        625,
+        873
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        858,
+        694,
+        873
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        858,
+        883,
+        874
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        858,
+        1004,
+        874
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        881,
+        91,
+        897
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 35",
+      "rect": [
+        165,
+        882,
+        220,
+        897
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备反问清单",
+      "rect": [
+        277,
+        881,
+        373,
+        897
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第12天",
+      "rect": [
+        443,
+        882,
+        493,
+        897
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        881,
+        625,
+        898
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        882,
+        694,
+        896
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        881,
+        883,
+        897
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        881,
+        1004,
+        897
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        904,
+        91,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 36",
+      "rect": [
+        165,
+        905,
+        220,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录面试复盘",
+      "rect": [
+        277,
+        905,
+        373,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第12天",
+      "rect": [
+        443,
+        905,
+        493,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        905,
+        625,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        905,
+        694,
+        919
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "具体行动和结果",
+      "rect": [
+        771,
+        904,
+        883,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        904,
+        1004,
+        920
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        928,
+        91,
+        943
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 37",
+      "rect": [
+        165,
+        928,
+        220,
+        943
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "确定目标岗位",
+      "rect": [
+        277,
+        928,
+        373,
+        943
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第13天",
+      "rect": [
+        443,
+        928,
+        493,
+        943
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        928,
+        625,
+        943
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        928,
+        694,
+        943
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        927,
+        883,
+        944
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        928,
+        1004,
+        944
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        951,
+        91,
+        966
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 38",
+      "rect": [
+        165,
+        951,
+        220,
+        966
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理职位要求",
+      "rect": [
+        277,
+        951,
+        373,
+        967
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第13天",
+      "rect": [
+        443,
+        951,
+        493,
+        966
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        950,
+        625,
+        967
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        952,
+        694,
+        966
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        950,
+        883,
+        967
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        951,
+        1004,
+        967
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        975,
+        91,
+        990
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 39",
+      "rect": [
+        165,
+        975,
+        220,
+        990
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "列出时间安排",
+      "rect": [
+        277,
+        974,
+        373,
+        990
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第13天",
+      "rect": [
+        443,
+        975,
+        493,
+        990
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        975,
+        625,
+        990
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        975,
+        694,
+        989
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        974,
+        883,
+        991
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        974,
+        1004,
+        990
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        998,
+        91,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 40",
+      "rect": [
+        165,
+        998,
+        220,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "筛选投递渠道",
+      "rect": [
+        277,
+        997,
+        373,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第14天",
+      "rect": [
+        443,
+        998,
+        493,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        998,
+        625,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        998,
+        694,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        997,
+        883,
+        1014
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        997,
+        1004,
+        1013
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        1021,
+        91,
+        1036
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 41",
+      "rect": [
+        165,
+        1021,
+        220,
+        1036
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "核对申请材料",
+      "rect": [
+        277,
+        1021,
+        373,
+        1036
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第14天",
+      "rect": [
+        443,
+        1021,
+        493,
+        1036
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        1020,
+        625,
+        1037
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        1022,
+        694,
+        1036
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1020,
+        883,
+        1037
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1021,
+        1004,
+        1037
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        1044,
+        91,
+        1059
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 42",
+      "rect": [
+        165,
+        1044,
+        220,
+        1059
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录截止日期",
+      "rect": [
+        277,
+        1044,
+        373,
+        1060
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第14天",
+      "rect": [
+        443,
+        1044,
+        493,
+        1059
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        1044,
+        625,
+        1059
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        1045,
+        694,
+        1059
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1043,
+        883,
+        1060
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1044,
+        1004,
+        1060
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        1068,
+        91,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 43",
+      "rect": [
+        165,
+        1068,
+        220,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理项目经历",
+      "rect": [
+        277,
+        1068,
+        373,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第15天",
+      "rect": [
+        443,
+        1068,
+        493,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        1068,
+        625,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        1068,
+        694,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1067,
+        883,
+        1084
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1067,
+        1004,
+        1083
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        1091,
+        91,
+        1106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 44",
+      "rect": [
+        165,
+        1091,
+        221,
+        1106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "提炼工作成果",
+      "rect": [
+        277,
+        1090,
+        373,
+        1106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第15天",
+      "rect": [
+        443,
+        1091,
+        493,
+        1106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        1090,
+        625,
+        1107
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        1091,
+        694,
+        1105
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1090,
+        883,
+        1107
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1090,
+        1004,
+        1106
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        1114,
+        91,
+        1129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 45",
+      "rect": [
+        165,
+        1114,
+        220,
+        1129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "精简简历内容",
+      "rect": [
+        277,
+        1114,
+        373,
+        1130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第15天",
+      "rect": [
+        443,
+        1114,
+        493,
+        1129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        1114,
+        625,
+        1129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        1115,
+        694,
+        1129
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1113,
+        883,
+        1130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1114,
+        1004,
+        1130
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        1137,
+        91,
+        1152
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 46",
+      "rect": [
+        165,
+        1137,
+        220,
+        1152
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备作品说明",
+      "rect": [
+        277,
+        1137,
+        373,
+        1153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第16天",
+      "rect": [
+        443,
+        1137,
+        493,
+        1152
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        1137,
+        625,
+        1152
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        1137,
+        694,
+        1152
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1136,
+        883,
+        1153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1137,
+        1004,
+        1153
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        1161,
+        91,
+        1176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 47",
+      "rect": [
+        165,
+        1161,
+        220,
+        1176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "检查英文表达",
+      "rect": [
+        277,
+        1160,
+        373,
+        1177
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第16天",
+      "rect": [
+        443,
+        1161,
+        493,
+        1176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        1160,
+        625,
+        1177
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        1161,
+        694,
+        1175
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1160,
+        883,
+        1177
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1160,
+        1004,
+        1176
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "材料准备",
+      "rect": [
+        27,
+        1184,
+        91,
+        1199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 48",
+      "rect": [
+        165,
+        1184,
+        220,
+        1199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "核对联系方式",
+      "rect": [
+        277,
+        1183,
+        373,
+        1199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第16天",
+      "rect": [
+        443,
+        1184,
+        493,
+        1199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        1184,
+        625,
+        1199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        1184,
+        694,
+        1198
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1183,
+        883,
+        1200
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1183,
+        1004,
+        1199
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        1207,
+        91,
+        1223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 49",
+      "rect": [
+        165,
+        1207,
+        220,
+        1222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "练习自我介绍",
+      "rect": [
+        277,
+        1207,
+        373,
+        1223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第17天",
+      "rect": [
+        443,
+        1207,
+        493,
+        1222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        1207,
+        625,
+        1222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        1207,
+        694,
+        1222
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1206,
+        883,
+        1223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1207,
+        1004,
+        1223
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        1230,
+        91,
+        1246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 50",
+      "rect": [
+        165,
+        1230,
+        220,
+        1245
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理面试案例",
+      "rect": [
+        277,
+        1229,
+        373,
+        1246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第17天",
+      "rect": [
+        443,
+        1230,
+        493,
+        1245
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        1229,
+        625,
+        1246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        1231,
+        694,
+        1245
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1229,
+        883,
+        1246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1230,
+        1004,
+        1246
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        1253,
+        91,
+        1269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 51",
+      "rect": [
+        165,
+        1254,
+        220,
+        1269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "模拟常见问题",
+      "rect": [
+        277,
+        1253,
+        373,
+        1269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第17天",
+      "rect": [
+        443,
+        1254,
+        493,
+        1269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        1254,
+        625,
+        1269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        1254,
+        694,
+        1268
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1253,
+        883,
+        1270
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1253,
+        1004,
+        1269
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        1276,
+        91,
+        1292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 52",
+      "rect": [
+        165,
+        1277,
+        220,
+        1292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "练习英文问答",
+      "rect": [
+        277,
+        1276,
+        373,
+        1293
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第18天",
+      "rect": [
+        443,
+        1277,
+        493,
+        1292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        1277,
+        625,
+        1292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        1277,
+        694,
+        1292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1276,
+        883,
+        1293
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1276,
+        1004,
+        1292
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        1300,
+        91,
+        1316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 53",
+      "rect": [
+        165,
+        1300,
+        220,
+        1315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备反问清单",
+      "rect": [
+        277,
+        1300,
+        373,
+        1316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第18天",
+      "rect": [
+        443,
+        1300,
+        493,
+        1315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        1299,
+        625,
+        1316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        1301,
+        694,
+        1315
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1299,
+        883,
+        1316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1300,
+        1004,
+        1316
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "面试练习",
+      "rect": [
+        27,
+        1323,
+        91,
+        1339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 54",
+      "rect": [
+        165,
+        1323,
+        221,
+        1338
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录面试复盘",
+      "rect": [
+        277,
+        1323,
+        373,
+        1338
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第18天",
+      "rect": [
+        443,
+        1323,
+        493,
+        1338
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        1323,
+        625,
+        1338
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        1324,
+        694,
+        1338
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "同伴反馈与修改",
+      "rect": [
+        771,
+        1322,
+        883,
+        1339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1323,
+        1004,
+        1339
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        1347,
+        91,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 55",
+      "rect": [
+        165,
+        1347,
+        220,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "确定目标岗位",
+      "rect": [
+        277,
+        1347,
+        373,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第19天",
+      "rect": [
+        443,
+        1347,
+        493,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        1347,
+        625,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        1347,
+        694,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "最后一次核对",
+      "rect": [
+        771,
+        1347,
+        867,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1346,
+        1004,
+        1362
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        1370,
+        91,
+        1385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 56",
+      "rect": [
+        165,
+        1370,
+        220,
+        1385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "整理职位要求",
+      "rect": [
+        277,
+        1369,
+        373,
+        1385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第19天",
+      "rect": [
+        443,
+        1370,
+        493,
+        1385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "待检查",
+      "rect": [
+        577,
+        1369,
+        625,
+        1386
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "中",
+      "rect": [
+        678,
+        1370,
+        694,
+        1384
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "最后一次核对",
+      "rect": [
+        771,
+        1370,
+        867,
+        1385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1369,
+        1004,
+        1385
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        1393,
+        91,
+        1408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 57",
+      "rect": [
+        165,
+        1393,
+        220,
+        1408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "列出时间安排",
+      "rect": [
+        277,
+        1393,
+        373,
+        1409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第19天",
+      "rect": [
+        443,
+        1393,
+        493,
+        1408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "准备中",
+      "rect": [
+        577,
+        1393,
+        625,
+        1408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "低",
+      "rect": [
+        678,
+        1394,
+        694,
+        1408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "最后一次核对",
+      "rect": [
+        771,
+        1393,
+        867,
+        1408
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1393,
+        1004,
+        1409
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "选岗准备",
+      "rect": [
+        27,
+        1416,
+        91,
+        1431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "记录 58",
+      "rect": [
+        165,
+        1416,
+        220,
+        1431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "筛选投递渠道",
+      "rect": [
+        277,
+        1416,
+        373,
+        1432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "第20天",
+      "rect": [
+        443,
+        1416,
+        493,
+        1431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "已完成",
+      "rect": [
+        577,
+        1416,
+        625,
+        1431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "高",
+      "rect": [
+        678,
+        1416,
+        694,
+        1431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "最后一次核对",
+      "rect": [
+        771,
+        1416,
+        867,
+        1431
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "sheet_cell",
+      "text": "示例",
+      "rect": [
+        972,
+        1416,
+        1004,
+        1432
+      ],
+      "n": 16,
+      "ink": "#1e1b1b",
+      "font": "msyh.ttc",
+      "at": 0
+    },
+    {
+      "role": "caption",
+      "text": "模拟面试练表达",
+      "rect": [
+        358,
+        952,
+        722,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 0.0,
+      "until": 0.03333333333333333
+    },
+    {
+      "role": "caption",
+      "text": "及时复盘",
+      "rect": [
+        436,
+        953,
+        644,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 0.03333333333333333,
+      "until": 0.8666666666666667
+    },
+    {
+      "role": "caption",
+      "text": "用一张表跟踪准备进度",
+      "rect": [
+        280,
+        952,
+        800,
+        1004
+      ],
+      "n": 52,
+      "ink": "#ffe21e",
+      "font": "msyhbd.ttc",
+      "at": 0.8666666666666667,
+      "until": 3.5
+    }
+  ]
+]

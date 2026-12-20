@@ -1,0 +1,30 @@
+[
+  {
+    "原文字段": [
+      "CAREER PLANNING",
+      "Explore interests",
+      "Choose a project"
+    ],
+    "底图残字": [],
+    "文字区域平均色差": 43.62,
+    "逐框色差": [
+      62.5,
+      33.3,
+      35.0
+    ]
+  },
+  {
+    "原文字段": [
+      "PROJECT REVIEW",
+      "Describe the challenge",
+      "Share your findings"
+    ],
+    "底图残字": [],
+    "文字区域平均色差": 50.51,
+    "逐框色差": [
+      67.4,
+      45.3,
+      38.8
+    ]
+  }
+]

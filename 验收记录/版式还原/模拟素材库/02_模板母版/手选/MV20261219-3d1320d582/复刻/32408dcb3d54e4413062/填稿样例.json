@@ -1,0 +1,25 @@
+{
+  "template_id": "quote",
+  "title": "准备一场分享",
+  "pages": [
+    {
+      "footer": "分享前自查",
+      "lines": [
+        "先确定分享主题",
+        "列出听众的问题"
+      ]
+    },
+    {
+      "heading": "分享准备 · 第 2 页",
+      "footer": "分享前自查",
+      "lines": [
+        "先确定分享主题",
+        "列出听众的问题"
+      ]
+    }
+  ],
+  "fact_check_passed": false,
+  "risk_notes": [
+    "试排示例，发布前请换稿。"
+  ]
+}

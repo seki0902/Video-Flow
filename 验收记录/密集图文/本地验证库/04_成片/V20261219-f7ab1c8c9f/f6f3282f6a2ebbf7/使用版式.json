@@ -1,0 +1,10 @@
+{
+  "pick": "MV20261219-f7ab1c8c9f",
+  "rev": 2,
+  "recipe": {
+    "kind": "list",
+    "seconds": 0.0,
+    "master": "",
+    "replica": "b7363e51c3cb5a998b6c"
+  }
+}

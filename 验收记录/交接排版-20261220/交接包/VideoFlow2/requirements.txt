@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+Pillow>=10.1
+tokenizers>=0.21,<0.24
+imageio-ffmpeg>=0.5
+rapidocr-onnxruntime==1.4.4
+jsonschema>=4.20,<5

@@ -1,0 +1,179 @@
+{
+  "version": 3,
+  "size": [
+    1080,
+    1920
+  ],
+  "pages": [
+    {
+      "bg": "底图-01.png",
+      "sha256": "1a1c53ac80893701befa312bf34392d070eedffbae3f17fecde7904ac56433f2",
+      "start": 0.0,
+      "still": 2.625,
+      "seconds": 3.375,
+      "slots": [
+        {
+          "rect": [
+            205,
+            382,
+            874,
+            477
+          ],
+          "font": "msyhbd.ttc",
+          "n": 96,
+          "ink": "#fdf7dd",
+          "paper": "#164944",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "center",
+          "span": 1005,
+          "limit": 356
+        },
+        {
+          "rect": [
+            276,
+            893,
+            799,
+            963
+          ],
+          "font": "simsun.ttc",
+          "n": 77,
+          "ink": "#283735",
+          "paper": "#f3ecdc",
+          "at": 0.5,
+          "highlight": null,
+          "role": "body",
+          "row": 0,
+          "align": "center",
+          "span": 1009,
+          "limit": 278
+        },
+        {
+          "rect": [
+            281,
+            1373,
+            803,
+            1443
+          ],
+          "font": "simsun.ttc",
+          "n": 76,
+          "ink": "#253636",
+          "paper": "#f3ecdc",
+          "at": 1.125,
+          "highlight": null,
+          "role": "body",
+          "row": 1,
+          "align": "center",
+          "span": 1000,
+          "limit": 276
+        },
+        {
+          "rect": [
+            397,
+            1703,
+            680,
+            1749
+          ],
+          "font": "msyhbd.ttc",
+          "n": 48,
+          "ink": "#fffffd",
+          "paper": "#9a4637",
+          "at": 0.0,
+          "highlight": null,
+          "role": "footer",
+          "align": "center",
+          "span": 1007,
+          "limit": 175
+        }
+      ],
+      "accent": null
+    },
+    {
+      "bg": "底图-02.png",
+      "sha256": "7ddc1fdff1a7cdcd545b3db85dd9c88dd14cc4ef52e69f7015df55c41f9856fd",
+      "start": 3.375,
+      "still": 6.0,
+      "seconds": 3.425,
+      "slots": [
+        {
+          "rect": [
+            254,
+            382,
+            827,
+            477
+          ],
+          "font": "msyhbd.ttc",
+          "n": 96,
+          "ink": "#fdf7dd",
+          "paper": "#164944",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "center",
+          "span": 1003,
+          "limit": 356
+        },
+        {
+          "rect": [
+            315,
+            893,
+            765,
+            963
+          ],
+          "font": "simsun.ttc",
+          "n": 76,
+          "ink": "#293736",
+          "paper": "#f3ecdc",
+          "at": 0.5,
+          "highlight": null,
+          "role": "body",
+          "row": 0,
+          "align": "center",
+          "span": 1004,
+          "limit": 276
+        },
+        {
+          "rect": [
+            314,
+            1373,
+            760,
+            1443
+          ],
+          "font": "simsun.ttc",
+          "n": 76,
+          "ink": "#283737",
+          "paper": "#f3ecdc",
+          "at": 1.125,
+          "highlight": null,
+          "role": "body",
+          "row": 1,
+          "align": "center",
+          "span": 1010,
+          "limit": 276
+        },
+        {
+          "rect": [
+            397,
+            1703,
+            680,
+            1749
+          ],
+          "font": "msyhbd.ttc",
+          "n": 48,
+          "ink": "#fffffd",
+          "paper": "#9a4637",
+          "at": 0.0,
+          "highlight": null,
+          "role": "footer",
+          "align": "center",
+          "span": 1007,
+          "limit": 175
+        }
+      ],
+      "accent": null
+    }
+  ],
+  "kind": "quote",
+  "warnings": []
+}

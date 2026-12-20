@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';media-src blob:;img-src blob: data:;connect-src 'none';base-uri 'none';form-action 'none'"><title>视频号素材归档</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f1;color:#183b34;font:15px/1.6 'Microsoft YaHei',sans-serif;margin:0}main{width:min(1000px,93vw);margin:30px auto}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c4d2ca;padding-bottom:18px}h1,h2,p{margin:0 0 7px}h1{font-size:28px}h2{font-size:19px}small,.muted{color:#556c65;font-size:13px}button,input,select{font:inherit;color:inherit;border:1px solid #c5d4cc;border-radius:8px;padding:10px;background:white}button{cursor:pointer;font-weight:bold;padding:9px 15px}button.primary{background:#105949;color:white;border-color:#105949}button:disabled{opacity:.53;cursor:default}.card{border-radius:16px;border:1px solid #d9e1d9;background:white;padding:21px;margin:18px 0}.form{display:grid;grid-template-columns:38% 1fr;gap:23px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:bold;margin-bottom:13px}input{width:100%;display:block;margin:5px 0 0;font-weight:400;min-width:0}#zone{position:relative;height:300px;background:#ecf4ee;color:#156453;border:1.5px dashed #79a797;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden}video{background:#102b26;max-height:300px;width:100%;height:100%;object-fit:contain}#zone.active{border-color:#936830;background:#fff2ce}#fileName{overflow-wrap:anywhere;margin:8px 0}#save{width:100%;margin:8px 0}#msg{background:#e7f2eb;padding:12px 17px;border-radius:10px;overflow-wrap:anywhere}#msg.warn{background:#fff0da;color:#82450b}#records{max-height:360px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 7px;border-bottom:1px solid #e4e7df;font-size:14px;overflow-wrap:anywhere}th{white-space:nowrap}th:first-child{width:40%}small{display:block;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}details{margin:16px 0}#folder{overflow-wrap:anywhere}#pick{display:inline-block;cursor:pointer;font-weight:bold;margin:0}#videoFile{display:none}.line h2{margin:0}select{padding:6px}#listHead{margin-bottom:12px}button:hover:not(:disabled){filter:brightness(.95)}input:focus,select:focus,button:focus{outline:2px solid #8eae95} @media(max-width:700px){.form{grid-template-columns:1fr}.card{padding:14px}#zone{height:215px}.pair{gap:8px}h1{font-size:24px}}
+</style></head><body><main>
+<header><div><h1>视频号素材归档</h1><p class="muted">电脑本地保存　·　无需登录　·　不上传视频</p></div><button id="open">选择素材库文件夹</button></header>
+<div class="card"><div class="line"><b id="folder">尚未选择素材库</b><small>重新打开时，选回同一个文件夹即可读取记录。</small></div></div>
+<div class="card form"><div><div id="zone"><div id="intro"><b>拖入一条已下载的视频</b><br>或点击选择文件<br><small>MP4 / MOV / M4V / WEBM</small></div><video id="viewer" controls muted hidden preload="metadata"></video></div>
+<input id="videoFile" type="file" accept=".mp4,.mov,.m4v,.webm"><p id="fileName" class="muted">未选择视频</p><button id="pick">选择或更换视频</button></div>
+<div><div class="pair"><label>转发数<input id="shares" placeholder="如 126 或 1.2万" maxlength="16"></label><label>评论数<input id="comments" placeholder="如 38" maxlength="16"></label></div>
+<label>来源账号或分享链接<input id="source" maxlength="500" placeholder="建议保留，可留空后用截图追溯"></label>
+<label>数据截图 <small>可选，没填数字时可保留截图供后续识别</small><input type="file" id="proof" accept=".jpg,.jpeg,.png,.webp"></label>
+<label>值得借鉴的地方<input id="note" placeholder="可选，如第二页的逐行出现" maxlength="300"></label>
+<button id="save" class="primary" disabled>复制原片并归档</button><small>数字看不到时留空。原下载文件不会被移动或删除。</small></div></div>
+<div id="msg" role="status">建议新建“视频号素材库”文件夹，首次打开先选择它。</div>
+<div class="card"><div class="line" id="listHead"><h2 id="count">已归档</h2><div class="line"><select id="sort" aria-label="排序"><option value="shares">转发优先</option><option value="comments">评论优先</option><option value="time">最近归档</option></select><button id="csv" disabled>导出索引 CSV</button></div></div><div id="records"></div></div>
+<details><summary>文件放在哪里？</summary><p>工具仅在所选文件夹内写入。视频归在“01_参考片 / 日期 / 素材编号”下，每条含原视频、可选截图和 record.json。相同文件会按内容去重。索引由记录文件重建，导出的 CSV 供后续导入飞书，默认由浏览器下载到本地。</p><p>“02_模板母版”用于保存模板参数和配套素材，“03_制作任务”用于保存新稿与任务资料，“04_成片”用于最终 MP4。剪映管理的草稿仍留在剪映设置的草稿位置。请勿移动已被剪映引用的素材。</p><p>转发优先按转发数降序，同值再看评论。评论优先则相反。万为单位的数据保留原始写法，转换数值仅用于排序。空值排在最后。工具不会自动抓取、识别截图、同步飞书或修改剪映。</p></details>
+<small>下载 HTML 后用电脑端新版 Edge 或 Chrome 打开。若浏览器或公司策略禁止文件夹写入，页面会提示。建议先用一条短视频试存，重新打开检查。</small>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+let root=null,items=[],file=null,url='',busy=false;
+function say(s,bad=false){$('msg').textContent=s;$('msg').className=bad?'warn':''}
+function ready(){for(const id of ['open','pick','videoFile','shares','comments','source','proof','note'])$(id).disabled=busy;$('save').disabled=busy||!root||!file;$('csv').disabled=busy||!items.length}
+function parseCount(x){let s=x.trim().replace(/[,，\s]/g,'');if(!s)return null;if(!/^(?:\d+|\d+(?:\.\d+)?万)\+?$/.test(s))throw Error('数字仅接受整数或“1.2万”一类写法，看不清时请留空。');let n=Math.round(parseFloat(s)*(s.includes('万')?10000:1));if(!Number.isSafeInteger(n))throw Error('数字过大');return n}
+function ordered(){let k=$('sort').value,second=k==='shares'?'comments':'shares';return [...items].sort((a,b)=>(k==='time'?0:((b[k]??-1)-(a[k]??-1))||((b[second]??-1)-(a[second]??-1)))||String(b.time).localeCompare(String(a.time)))}
+function draw(){let box=$('records');box.textContent='';$('count').textContent='已归档　'+items.length+' 条';if(!items.length){box.textContent='暂无记录';return}let table=document.createElement('table');let add=(row,head=false)=>{let tr=table.insertRow();for(let x of row){let td=document.createElement(head?'th':'td');td.textContent=x;tr.append(td)}return tr};
+add(['来源 / 文件名','转发','评论','素材编号'],true);for(let r of ordered()){let tr=add([r.source||r.filename,r.shareText||'—',r.commentText||'—',r.id]);let tip=document.createElement('small');tip.textContent=r.note||r.filename;tr.cells[0].append(tip)}box.append(table)}
+async function sub(parent,name){return parent.getDirectoryHandle(name,{create:true})}
+async function loadRoot(dir){let refs=await sub(dir,'01_参考片');for(let n of ['02_模板母版','03_制作任务','04_成片'])await sub(dir,n);
+let found=[],errors=0;for await(let day of refs.values()){if(day.kind!=='directory'||!/^\d{4}-\d\d-\d\d$/.test(day.name))continue;
+for await(let entry of day.values()){if(entry.kind!=='directory'||!entry.name.startsWith('V'))continue;try{let h=await entry.getFileHandle('record.json'),data=JSON.parse(await (await h.getFile()).text());if(!data.hash||data.id!==entry.name)throw Error();await entry.getFileHandle(data.video);found.push(data)}catch{errors++}}}
+root=dir;items=found;$('folder').textContent='素材库　/　'+dir.name;draw();say(errors?'发现 '+errors+' 个不完整的记录目录，请检查。':'已连接文件夹，可以归档。',errors>0)}
+$('open').onclick=async()=>{if(!window.showDirectoryPicker||!window.isSecureContext){say('此环境不支持文件夹写入。请下载后用电脑端 Edge 或 Chrome 打开。',true);return}busy=true;ready();try{let dir=await window.showDirectoryPicker({mode:'readwrite'});say('正在读取索引…');await loadRoot(dir)}catch(e){if(e.name!=='AbortError')say('文件夹未连接。请检查写入权限。'+e.message,true)}finally{busy=false;ready()}};
+function choose(f){if(busy||!f)return;if(!/\.(mp4|m4v|mov|webm)$/i.test(f.name)||!f.size){say('请选择一条有效的 MP4、MOV、M4V 或 WEBM 视频。',true);return}
+file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('viewer').src=url;$('viewer').hidden=false;$('intro').hidden=true;$('fileName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';say(root?'请核对转发数和评论数。':'请先选择素材库文件夹。');ready()}
+$('zone').onclick=()=>{if(!file&&!busy)$('videoFile').click()};$('pick').onclick=()=>$('videoFile').click();$('videoFile').onchange=e=>choose(e.target.files[0]);
+for(let ev of ['dragover','drop'])window.addEventListener(ev,e=>e.preventDefault());
+$('zone').ondragover=e=>{$('zone').className='active'};$('zone').ondragleave=()=>$('zone').className='';$('zone').ondrop=e=>{$('zone').className='';if(e.dataTransfer.files.length!==1)return say('请每次拖入一条视频。',true);choose(e.dataTransfer.files[0])};
+async function write(dir,name,blob){let h=await dir.getFileHandle(name,{create:true}),w=await h.createWritable();try{await w.write(blob);await w.close()}catch(e){try{await w.abort()}catch{}throw e}if((await h.getFile()).size!==blob.size)throw Error('保存的文件长度异常')}
+function dateStr(t){return [t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-')}
+async function archive(){
+let shareText=$('shares').value.trim(),commentText=$('comments').value.trim(),shares=parseCount(shareText),comments=parseCount(commentText),pic=$('proof').files[0],source=$('source').value.trim(),note=$('note').value.trim();
+if(pic&&!/\.(png|jpe?g|webp)$/i.test(pic.name))throw Error('截图格式不支持');
+if(file.size>300*1024*1024)throw Error('此轻量版适合 300 MB 以内的短视频。');
+let raw=await crypto.subtle.digest('SHA-256',await file.arrayBuffer()),hash=Array.from(new Uint8Array(raw),x=>x.toString(16).padStart(2,'0')).join(''),dup=items.find(i=>i.hash===hash);
+if(dup){say('文件已归档，未重复保存。位置为 '+dup.path,true);return}
+let now=new Date(),day=dateStr(now),id='V'+day.replaceAll('-','')+'-'+hash.slice(0,10),path='01_参考片/'+day+'/'+id+'/',folder=await sub(await sub(root,'01_参考片'),day);
+try{await folder.getDirectoryHandle(id);throw Error('目标文件夹已存在，未覆盖。请重新选择素材库刷新记录或检查未完成的目录。')}catch(e){if(e.name!=='NotFoundError')throw e}
+let dir=await sub(folder,id),video='原片.'+file.name.split('.').pop().toLowerCase(),proof=pic?'截图.'+pic.name.split('.').pop().toLowerCase():'';
+let r={id,hash,path,video,filename:file.name,proof,source,note,time:now.toISOString(),shares,comments,shareText,commentText};
+await write(dir,video,file);if(pic)await write(dir,proof,pic);await write(dir,'record.json',new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));items.push(r);draw();say('归档完成　'+root.name+'/'+path);
+for(let k of ['videoFile','shares','comments','source','proof','note'])$(k).value='';file=null;$('viewer').removeAttribute('src');$('viewer').load();URL.revokeObjectURL(url);url='';$('viewer').hidden=true;$('intro').hidden=false;$('fileName').textContent='未选择视频'}
+$('save').onclick=async()=>{if(busy||!file||!root)return;busy=true;ready();say('正在校验并复制原片…');try{await archive()}catch(e){say('未完成归档。'+e.message+' 原文件仍在下载位置。',true)}finally{busy=false;ready()}};
+function cell(x){let s=String(x??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function makeCSV(){let rows=[['素材编号','转发','评论','转发原文','评论原文','来源','备注','归档时间UTC','原片相对路径','截图相对路径','下载文件名'],...ordered().map(r=>[r.id,r.shares,r.comments,r.shareText,r.commentText,r.source,r.note,r.time,r.path+r.video,r.proof?r.path+r.proof:'',r.filename])];return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n')}
+$('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeCSV()],{type:'text/csv;charset=utf-8'}));a.download='视频号素材索引-'+dateStr(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('sort').onchange=draw;draw();ready();
+</script></body></html>

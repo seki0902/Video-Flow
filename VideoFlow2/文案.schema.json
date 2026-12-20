@@ -1,0 +1,180 @@
+{
+  "type": "object",
+  "required": [
+    "template_id",
+    "title",
+    "pages",
+    "fact_check_passed",
+    "risk_notes"
+  ],
+  "properties": {
+    "template_id": {
+      "enum": [
+        "story",
+        "list",
+        "table",
+        "quote",
+        "steps"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+    },
+    "focus": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350
+    },
+    "footer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 350
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 22
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "lines"
+        ],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 90,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 350
+            }
+          },
+          "highlight": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 350
+          },
+          "footer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 350
+          },
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "panel": {
+            "enum": [
+              "sheet",
+              "cards"
+            ]
+          },
+          "columns": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 350
+            }
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 350
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 30
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "not": {
+                "required": [
+                  "panel"
+                ]
+              }
+            },
+            "then": {
+              "properties": {
+                "lines": {
+                  "maxItems": 6
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "panel"
+              ],
+              "properties": {
+                "panel": {
+                  "const": "sheet"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "columns"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "columns"
+                ]
+              },
+              "properties": {
+                "lines": {
+                  "maxItems": 12
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "captions": {
+      "type": "array",
+      "maxItems": 160,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 90
+      }
+    },
+    "fact_check_passed": {
+      "type": "boolean"
+    },
+    "risk_notes": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 350
+      }
+    }
+  },
+  "additionalProperties": false
+}

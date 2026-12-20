@@ -1,0 +1,90 @@
+[
+  [
+    {
+      "text": "分享的开场",
+      "rect": [
+        362,
+        197,
+        717,
+        267
+      ],
+      "font": "msyh.ttc",
+      "n": 71,
+      "ink": "#ffffff",
+      "at": 0.0,
+      "role": "title"
+    },
+    {
+      "text": "先确定分享主题",
+      "rect": [
+        242,
+        516,
+        837,
+        597
+      ],
+      "font": "Deng.ttf",
+      "n": 85,
+      "ink": "#ffffff",
+      "at": 0.0,
+      "role": "body"
+    },
+    {
+      "text": "列出听众的问题",
+      "rect": [
+        262,
+        835,
+        822,
+        911
+      ],
+      "font": "Dengb.ttf",
+      "n": 80,
+      "ink": "#ffffff",
+      "at": 0.0,
+      "role": "body"
+    }
+  ],
+  [
+    {
+      "text": "交流和回顾",
+      "rect": [
+        339,
+        202,
+        744,
+        277
+      ],
+      "font": "Deng.ttf",
+      "n": 81,
+      "ink": "#ffffff",
+      "at": 0.0,
+      "role": "title"
+    },
+    {
+      "text": "留出提问时间",
+      "rect": [
+        290,
+        516,
+        794,
+        595
+      ],
+      "font": "Deng.ttf",
+      "n": 84,
+      "ink": "#ffffff",
+      "at": 0.0,
+      "role": "body"
+    },
+    {
+      "text": "记录新的想法",
+      "rect": [
+        286,
+        834,
+        796,
+        913
+      ],
+      "font": "Deng.ttf",
+      "n": 85,
+      "ink": "#ffffff",
+      "at": 0.0,
+      "role": "body"
+    }
+  ]
+]

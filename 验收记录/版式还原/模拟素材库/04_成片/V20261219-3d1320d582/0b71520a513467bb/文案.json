@@ -1,0 +1,25 @@
+{
+  "template_id": "quote",
+  "title": "晨间小记",
+  "pages": [
+    {
+      "lines": [
+        "打开窗户透透气",
+        "给绿植浇一点水"
+      ],
+      "footer": "第一天 · 清晨"
+    },
+    {
+      "heading": "傍晚时分",
+      "lines": [
+        "走到河边看落日",
+        "画下晚霞的颜色"
+      ],
+      "footer": "第一天 · 傍晚"
+    }
+  ],
+  "fact_check_passed": false,
+  "risk_notes": [
+    "试排示例，发布前请换稿。"
+  ]
+}

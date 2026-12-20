@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "人工文案": "{\"template_id\": \"list\", \"title\": \"读书会出发前的准备\", \"brand\": \"VF\", \"pages\": [{\"lines\": [\"确定阅读主题\", \"带好笔记本\", \"准备一个问题\"]}], \"fact_check_passed\": true, \"risk_notes\": []}",
+    "任务编号": "V20261218-14cde391e7",
+    "使用模板": "steps",
+    "写作轮次": "1797577586288",
+    "分镜图": [
+      {
+        "file_token": "EkXIbInpAoSlTgx8UulcLybLnGb",
+        "name": "参考分镜.jpg",
+        "size": 1482,
+        "tmp_url": "https://open.feishu.cn/open-apis/drive/v1/medias/batch_get_tmp_download_url?file_tokens=EkXIbInpAoSlTgx8UulcLybLnGb",
+        "type": "image/jpeg",
+        "url": "https://open.feishu.cn/open-apis/drive/v1/medias/EkXIbInpAoSlTgx8UulcLybLnGb/download"
+      }
+    ],
+    "指定版式": "分步指南",
+    "推荐结构": "list",
+    "改稿要求": "调整说明文字",
+    "来源": "VF合成验收.mp4",
+    "模板处理": "仅参考",
+    "模板备注": "仅验收虚构数据，保持原文",
+    "进度": "待改稿"
+  },
+  "id": "reczz28mvHTx4uxf",
+  "record_id": "reczz28mvHTx4uxf"
+}

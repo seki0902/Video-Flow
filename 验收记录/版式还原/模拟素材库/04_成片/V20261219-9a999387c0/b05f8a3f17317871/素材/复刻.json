@@ -1,0 +1,351 @@
+{
+  "version": 2,
+  "size": [
+    1080,
+    1440
+  ],
+  "pages": [
+    {
+      "bg": "底图-01.png",
+      "sha256": "d9d6cfddb8ac7736c9194d01cff911547786e2a7332c7d2b243b7b0f53a62df5",
+      "start": 0.0,
+      "still": 5.75,
+      "seconds": 7.9,
+      "slots": [
+        {
+          "rect": [
+            75,
+            65,
+            189,
+            95
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#fcfcf3",
+          "paper": "#102742",
+          "at": 0.0,
+          "highlight": null,
+          "role": "brand",
+          "align": "left",
+          "span": 721,
+          "limit": 92
+        },
+        {
+          "rect": [
+            834,
+            69,
+            969,
+            96
+          ],
+          "font": "msyhbd.ttc",
+          "n": 29,
+          "ink": "#fcfbf1",
+          "paper": "#102742",
+          "at": 0.0,
+          "highlight": null,
+          "role": "page",
+          "align": "right",
+          "span": 755,
+          "limit": 93
+        },
+        {
+          "rect": [
+            71,
+            196,
+            506,
+            267
+          ],
+          "font": "msyhbd.ttc",
+          "n": 73,
+          "ink": "#fdfcf3",
+          "paper": "#102742",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "left",
+          "span": 971,
+          "limit": 104
+        },
+        {
+          "rect": [
+            72,
+            303,
+            652,
+            374
+          ],
+          "font": "msyhbd.ttc",
+          "n": 73,
+          "ink": "#fdfcf2",
+          "paper": "#102742",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "left",
+          "span": 970,
+          "limit": 104
+        },
+        {
+          "rect": [
+            84,
+            482,
+            153,
+            517
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#0f3336",
+          "paper": "#9edcca",
+          "at": 0.375,
+          "highlight": null,
+          "role": "header",
+          "row": -1,
+          "col": 0,
+          "align": "left",
+          "span": 195,
+          "limit": 131
+        },
+        {
+          "rect": [
+            339,
+            482,
+            517,
+            517
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#0f3337",
+          "paper": "#9edcca",
+          "at": 0.375,
+          "highlight": null,
+          "role": "header",
+          "row": -1,
+          "col": 1,
+          "align": "left",
+          "span": 289,
+          "limit": 131
+        },
+        {
+          "rect": [
+            688,
+            482,
+            903,
+            517
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#0f3337",
+          "paper": "#9edcca",
+          "at": 0.375,
+          "highlight": null,
+          "role": "header",
+          "row": -1,
+          "col": 2,
+          "align": "left",
+          "span": 332,
+          "limit": 131
+        },
+        {
+          "rect": [
+            83,
+            641,
+            158,
+            678
+          ],
+          "font": "msyhbd.ttc",
+          "n": 38,
+          "ink": "#17304a",
+          "paper": "#fdfcf5",
+          "at": 0.75,
+          "highlight": null,
+          "role": "cell",
+          "row": 0,
+          "col": 0,
+          "align": "left",
+          "span": 195,
+          "limit": 138
+        },
+        {
+          "rect": [
+            338,
+            641,
+            564,
+            678
+          ],
+          "font": "msyh.ttc",
+          "n": 37,
+          "ink": "#1a3047",
+          "paper": "#fdfcf5",
+          "at": 0.75,
+          "highlight": null,
+          "role": "cell",
+          "row": 0,
+          "col": 1,
+          "align": "left",
+          "span": 288,
+          "limit": 135
+        },
+        {
+          "rect": [
+            686,
+            641,
+            913,
+            678
+          ],
+          "font": "msyhbd.ttc",
+          "n": 38,
+          "ink": "#912e35",
+          "paper": "#fdfcf5",
+          "at": 0.75,
+          "highlight": null,
+          "role": "cell",
+          "row": 0,
+          "col": 2,
+          "align": "left",
+          "span": 334,
+          "limit": 138
+        },
+        {
+          "rect": [
+            83,
+            874,
+            158,
+            910
+          ],
+          "font": "msyhbd.ttc",
+          "n": 38,
+          "ink": "#15314b",
+          "paper": "#e8f0f5",
+          "at": 1.0,
+          "highlight": null,
+          "role": "cell",
+          "row": 1,
+          "col": 0,
+          "align": "left",
+          "span": 195,
+          "limit": 137
+        },
+        {
+          "rect": [
+            338,
+            874,
+            565,
+            910
+          ],
+          "font": "msyh.ttc",
+          "n": 38,
+          "ink": "#183149",
+          "paper": "#e8f0f5",
+          "at": 1.0,
+          "highlight": null,
+          "role": "cell",
+          "row": 1,
+          "col": 1,
+          "align": "left",
+          "span": 289,
+          "limit": 137
+        },
+        {
+          "rect": [
+            687,
+            873,
+            913,
+            910
+          ],
+          "font": "msyhbd.ttc",
+          "n": 38,
+          "ink": "#922e33",
+          "paper": "#eaf0f3",
+          "at": 1.0,
+          "highlight": "#fcd878",
+          "role": "cell",
+          "row": 1,
+          "col": 2,
+          "align": "left",
+          "span": 333,
+          "limit": 138
+        },
+        {
+          "rect": [
+            83,
+            1105,
+            157,
+            1142
+          ],
+          "font": "msyhbd.ttc",
+          "n": 38,
+          "ink": "#173149",
+          "paper": "#fdfcf5",
+          "at": 1.125,
+          "highlight": null,
+          "role": "cell",
+          "row": 2,
+          "col": 0,
+          "align": "left",
+          "span": 195,
+          "limit": 138
+        },
+        {
+          "rect": [
+            338,
+            1105,
+            564,
+            1142
+          ],
+          "font": "msyh.ttc",
+          "n": 38,
+          "ink": "#193046",
+          "paper": "#fdfcf5",
+          "at": 1.125,
+          "highlight": null,
+          "role": "cell",
+          "row": 2,
+          "col": 1,
+          "align": "left",
+          "span": 289,
+          "limit": 138
+        },
+        {
+          "rect": [
+            687,
+            1105,
+            913,
+            1142
+          ],
+          "font": "msyhbd.ttc",
+          "n": 38,
+          "ink": "#922d34",
+          "paper": "#fdfcf5",
+          "at": 1.125,
+          "highlight": null,
+          "role": "cell",
+          "row": 2,
+          "col": 2,
+          "align": "left",
+          "span": 333,
+          "limit": 138
+        },
+        {
+          "rect": [
+            77,
+            1314,
+            542,
+            1349
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#fadb89",
+          "paper": "#112742",
+          "at": 1.625,
+          "highlight": null,
+          "role": "footer",
+          "align": "left",
+          "span": 965,
+          "limit": 123
+        }
+      ],
+      "accent": "#fcd878"
+    }
+  ],
+  "kind": "table",
+  "warnings": []
+}

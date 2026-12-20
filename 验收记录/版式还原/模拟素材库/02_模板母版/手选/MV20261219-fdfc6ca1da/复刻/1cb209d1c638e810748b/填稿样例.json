@@ -1,0 +1,19 @@
+{
+  "template_id": "steps",
+  "title": "准备一场分享",
+  "pages": [
+    {
+      "footer": "分享前自查",
+      "lines": [
+        "先确定分享主题",
+        "列出听众的问题",
+        "用一个例子说明"
+      ]
+    }
+  ],
+  "fact_check_passed": false,
+  "risk_notes": [
+    "试排示例，发布前请换稿。"
+  ],
+  "brand": "笔记"
+}

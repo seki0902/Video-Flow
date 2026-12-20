@@ -1,0 +1,23 @@
+{
+  "template_id": "table",
+  "title": "写完一段经历\n先检查这三个地方",
+  "pages": [
+    {
+      "lines": [
+        "研究|参与用户调研|整理访谈记录",
+        "分析|协助数据分析|拆解转化漏斗",
+        "运营|负责社媒运营|测试开头文案"
+      ],
+      "highlight": "拆解转化漏斗",
+      "footer": "用自己确实做过的事替换示例",
+      "headers": [
+        "方向",
+        "原来的写法",
+        "换成具体动作"
+      ]
+    }
+  ],
+  "brand": "Uoffer",
+  "risk_notes": [],
+  "fact_check_passed": true
+}

@@ -1,0 +1,18 @@
+{
+  "template_id": "list",
+  "title": "回想一下，上次的\nCourse Project",
+  "pages": [
+    {
+      "lines": [
+        "你们当时卡在哪个问题上？",
+        "你亲手做出的判断是什么？",
+        "哪份材料能证明这个判断有用？"
+      ],
+      "highlight": "亲手做出",
+      "footer": "先答完这三问，再动笔"
+    }
+  ],
+  "brand": "Uoffer",
+  "risk_notes": [],
+  "fact_check_passed": true
+}

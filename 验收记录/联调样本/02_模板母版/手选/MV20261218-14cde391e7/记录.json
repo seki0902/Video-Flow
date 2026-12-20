@@ -1,0 +1,42 @@
+{
+  "id": "MV20261218-14cde391e7",
+  "uid": "V20261218-14cde391e7",
+  "filename": "VF合成验收.mp4",
+  "source": "VF合成验收.mp4",
+  "original": "C:\\AI信息流视频自动生成\\验收记录\\联调样本\\01_参考片\\2026-12-18\\V20261218-14cde391e7\\原片.mp4",
+  "timeline": [],
+  "rev": 3,
+  "date": "2026-12-18T15:06:39+08:00",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-18T15:04:46+08:00",
+      "status": "候选",
+      "recipe": {
+        "kind": "list",
+        "seconds": 0.0,
+        "master": ""
+      },
+      "note": "仅验收虚构数据，保持原文"
+    },
+    {
+      "rev": 2,
+      "date": "2026-12-18T15:06:13+08:00",
+      "status": "返工中",
+      "recipe": {
+        "kind": "list",
+        "seconds": 0.0,
+        "master": ""
+      },
+      "note": "改成清单，每页8秒"
+    }
+  ],
+  "status": "停用",
+  "recipe": {
+    "kind": "list",
+    "seconds": 0.0,
+    "master": ""
+  },
+  "note": "改成清单，每页8秒",
+  "proposal": {}
+}

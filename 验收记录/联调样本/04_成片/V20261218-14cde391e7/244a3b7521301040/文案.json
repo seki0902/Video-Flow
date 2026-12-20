@@ -1,0 +1,16 @@
+{
+  "template_id": "steps",
+  "title": "读书会准备清单",
+  "brand": "VF",
+  "pages": [
+    {
+      "lines": [
+        "确定阅读主题",
+        "带好笔记本",
+        "准备一个问题"
+      ]
+    }
+  ],
+  "fact_check_passed": true,
+  "risk_notes": []
+}

@@ -1,0 +1,17 @@
+{
+  "title": "剪映兼容测试",
+  "pages": [
+    {
+      "start": 0,
+      "seconds": 3.0,
+      "text": "第一页：苹果"
+    },
+    {
+      "start": 3.0,
+      "seconds": 3.0,
+      "text": "第二页：橙子"
+    }
+  ],
+  "duration": 6.0,
+  "template": "compat"
+}

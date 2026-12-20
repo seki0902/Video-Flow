@@ -1,0 +1,68 @@
+{
+  "id": "MV20261219-a5057dd2e2",
+  "uid": "V20261219-a5057dd2e2",
+  "filename": "试跑视频.mp4",
+  "source": "试跑视频.mp4",
+  "original": "C:\\AI信息流视频自动生成\\验收记录\\版式还原\\模拟素材库\\01_参考片\\2026-12-19\\V20261219-a5057dd2e2\\原片.mp4",
+  "timeline": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "still": 2.0
+    },
+    {
+      "start": 3.0,
+      "end": 6.0,
+      "still": 5.0
+    }
+  ],
+  "rev": 4,
+  "date": "2026-12-19T14:01:50+08:00",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-19T13:58:58+08:00",
+      "status": "候选",
+      "recipe": {
+        "kind": "quote",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "3de38e9489596d859122"
+      },
+      "note": ""
+    },
+    {
+      "rev": 2,
+      "date": "2026-12-19T13:58:58+08:00",
+      "status": "可复用",
+      "recipe": {
+        "kind": "quote",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "3de38e9489596d859122"
+      },
+      "note": ""
+    },
+    {
+      "rev": 3,
+      "date": "2026-12-19T14:01:50+08:00",
+      "status": "候选",
+      "recipe": {
+        "kind": "quote",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "a6a1f58a2c019d164c12"
+      },
+      "note": ""
+    }
+  ],
+  "status": "可复用",
+  "recipe": {
+    "kind": "quote",
+    "seconds": 0.0,
+    "master": "",
+    "replica": "a6a1f58a2c019d164c12"
+  },
+  "note": "",
+  "proposal": {}
+}

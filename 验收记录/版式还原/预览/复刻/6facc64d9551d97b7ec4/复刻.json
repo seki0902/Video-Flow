@@ -1,0 +1,210 @@
+{
+  "version": 2,
+  "size": [
+    1080,
+    1440
+  ],
+  "pages": [
+    {
+      "bg": "底图-01.png",
+      "sha256": "802b8a3ed0aec8266ec2ee1ea7857a401e08a6cec91e94cf99f8fa089bf44b56",
+      "start": 0.0,
+      "still": 4.0,
+      "seconds": 5.3,
+      "slots": [
+        {
+          "rect": [
+            73,
+            67,
+            117,
+            94
+          ],
+          "font": "segoeuib.ttf",
+          "n": 38,
+          "ink": "#142d32",
+          "paper": "#ecf3f1",
+          "at": 0.0,
+          "highlight": null,
+          "role": "brand",
+          "align": "left",
+          "span": 723,
+          "limit": 91
+        },
+        {
+          "rect": [
+            834,
+            69,
+            969,
+            96
+          ],
+          "font": "simhei.ttf",
+          "n": 37,
+          "ink": "#152d34",
+          "paper": "#ecf3f1",
+          "at": 0.0,
+          "highlight": null,
+          "role": "page",
+          "align": "right",
+          "span": 827,
+          "limit": 93
+        },
+        {
+          "rect": [
+            71,
+            250,
+            726,
+            321
+          ],
+          "font": "msyhbd.ttc",
+          "n": 72,
+          "ink": "#142d33",
+          "paper": "#ecf3f1",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "left",
+          "span": 971,
+          "limit": 224
+        },
+        {
+          "rect": [
+            109,
+            557,
+            122,
+            585
+          ],
+          "font": "segoeuib.ttf",
+          "n": 40,
+          "ink": "#fdfeff",
+          "paper": "#066151",
+          "at": 0.5,
+          "highlight": null,
+          "role": "number",
+          "row": 0,
+          "align": "center",
+          "span": 72,
+          "limit": 135,
+          "digits": 1
+        },
+        {
+          "rect": [
+            229,
+            546,
+            485,
+            588
+          ],
+          "font": "msyhbd.ttc",
+          "n": 43,
+          "ink": "#172e33",
+          "paper": "#ffffff",
+          "at": 0.5,
+          "highlight": null,
+          "role": "body",
+          "row": 0,
+          "align": "left",
+          "span": 813,
+          "limit": 157
+        },
+        {
+          "rect": [
+            108,
+            823,
+            126,
+            851
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#fbfefd",
+          "paper": "#086253",
+          "at": 1.0,
+          "highlight": null,
+          "role": "number",
+          "row": 1,
+          "align": "center",
+          "span": 64,
+          "limit": 124,
+          "digits": 1
+        },
+        {
+          "rect": [
+            229,
+            812,
+            442,
+            854
+          ],
+          "font": "msyhbd.ttc",
+          "n": 43,
+          "ink": "#162e32",
+          "paper": "#ffffff",
+          "at": 1.0,
+          "highlight": null,
+          "role": "body",
+          "row": 1,
+          "align": "left",
+          "span": 813,
+          "limit": 157
+        },
+        {
+          "rect": [
+            109,
+            1089,
+            126,
+            1118
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#fbfffd",
+          "paper": "#066151",
+          "at": 1.375,
+          "highlight": null,
+          "role": "number",
+          "row": 2,
+          "align": "center",
+          "span": 64,
+          "limit": 125,
+          "digits": 1
+        },
+        {
+          "rect": [
+            228,
+            1078,
+            485,
+            1120
+          ],
+          "font": "msyhbd.ttc",
+          "n": 42,
+          "ink": "#162e33",
+          "paper": "#ffffff",
+          "at": 1.375,
+          "highlight": null,
+          "role": "body",
+          "row": 2,
+          "align": "left",
+          "span": 814,
+          "limit": 154
+        },
+        {
+          "rect": [
+            77,
+            1314,
+            219,
+            1349
+          ],
+          "font": "msyhbd.ttc",
+          "n": 36,
+          "ink": "#046552",
+          "paper": "#ecf3f1",
+          "at": 1.75,
+          "highlight": null,
+          "role": "footer",
+          "align": "left",
+          "span": 965,
+          "limit": 123
+        }
+      ],
+      "accent": null
+    }
+  ],
+  "kind": "steps",
+  "warnings": []
+}

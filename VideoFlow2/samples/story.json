@@ -1,0 +1,18 @@
+{
+  "template_id": "story",
+  "title": "简历里最容易写空的\n其实是这句话",
+  "pages": [
+    {
+      "lines": [
+        "“我参与了一个数据分析项目。”",
+        "你能看出他具体做了什么吗？",
+        "试试把「参与」换成一个能说清楚的动作。"
+      ],
+      "highlight": "一个能说清楚的动作",
+      "footer": "项目经历怎么写   /   留学生简历笔记"
+    }
+  ],
+  "brand": "Uoffer",
+  "risk_notes": [],
+  "fact_check_passed": true
+}

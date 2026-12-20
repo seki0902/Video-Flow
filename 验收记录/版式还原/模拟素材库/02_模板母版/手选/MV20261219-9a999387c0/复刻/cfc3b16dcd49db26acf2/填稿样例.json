@@ -1,0 +1,25 @@
+{
+  "template_id": "table",
+  "title": "准备一场分享",
+  "pages": [
+    {
+      "footer": "分享前自查",
+      "headers": [
+        "环节",
+        "先准备",
+        "再检查"
+      ],
+      "lines": [
+        "选题|明确听众|写出关键问题",
+        "内容|挑选案例|删去重复信息",
+        "试讲|记录时长|回听录音"
+      ],
+      "highlight": "写出关键问题"
+    }
+  ],
+  "fact_check_passed": false,
+  "risk_notes": [
+    "试排示例，发布前请换稿。"
+  ],
+  "brand": "笔记"
+}

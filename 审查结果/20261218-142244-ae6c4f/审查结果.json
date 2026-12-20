@@ -1,0 +1,103 @@
+{
+  "title": "星云读书会报名的3个步骤",
+  "filename": "虚构报名测试.txt",
+  "created": "2026-12-18T14:22:44+08:00",
+  "findings": [
+    {
+      "category": "依据冲突",
+      "code": "CONFLICT",
+      "location": "第2行",
+      "message": "文案写“本周开放报名”，提供的依据写“本周暂停报名”。",
+      "suggestion": "核实时间和适用对象，再统一表述。",
+      "severity": "建议复核"
+    },
+    {
+      "category": "数量一致性",
+      "code": "COUNT",
+      "location": "标题",
+      "message": "标题写“3个”，其后有 2 行。",
+      "suggestion": "按首行标题、其余每行一条估算，请检查分组。",
+      "severity": "建议复核"
+    },
+    {
+      "category": "DeepSeek 辅助复核",
+      "code": "EXT_deepseek",
+      "location": "标题",
+      "message": "标题称“报名的3个步骤”，但正文只列出“第一步”“第二步”两条，第3个步骤缺失，承诺与内容不一致。",
+      "suggestion": "补充第三步的具体内容，或将标题改为“报名的2个步骤”，使标题与正文数量一致。",
+      "severity": "建议复核"
+    },
+    {
+      "category": "DeepSeek 辅助复核",
+      "code": "EXT_deepseek",
+      "location": "第2行",
+      "message": "“本周开放报名”与提供的依据“星云读书会本周暂停报名，下周才恢复”直接冲突，属于事实性错误。",
+      "suggestion": "根据依据核实报名时间，改为“下周恢复报名”或“本周暂停报名，下周恢复”等与依据一致的表述。",
+      "severity": "建议复核"
+    },
+    {
+      "category": "DeepSeek 辅助复核",
+      "code": "EXT_deepseek",
+      "location": "第3行",
+      "message": "“提交后等待确认”与依据一致，但未说明报名恢复的起始时间，单独列出时易与前一条的时间冲突混淆。",
+      "suggestion": "保留该表述，并在前一步明确报名恢复时间，使流程完整。",
+      "severity": "建议复核"
+    }
+  ],
+  "checks": [
+    {
+      "name": "文字与推广风险",
+      "detail": "筛查承诺、个案、联系方式、数字、专名及常见重复表达。不能代替平台审核。",
+      "status": "已检查"
+    },
+    {
+      "name": "提供的事实依据",
+      "detail": "对照了输入依据，未独立证明来源真实。",
+      "status": "已检查"
+    },
+    {
+      "name": "原文相似度",
+      "detail": "没有足够的对照文字。",
+      "status": "不适用"
+    },
+    {
+      "name": "MacBERT 中文校对",
+      "detail": "本地小模型抽查前 80 段，每段最多 360 字，最多列 10 处。",
+      "status": "已检查"
+    },
+    {
+      "name": "MiniLM 语义复核",
+      "detail": "按词组重合筛选，实际比对 2 对语句。",
+      "status": "已检查"
+    },
+    {
+      "name": "DeepSeek 辅助复核",
+      "detail": "已导入 3 条建议。通过 DeepSeek Harness 调用 deepseek-flash。仍需终审。",
+      "status": "已导入"
+    }
+  ],
+  "metrics": {
+    "文字量": 36
+  },
+  "frames": [],
+  "sha256": "bee2d3c445251ac3074f1bdb5d01d740639febeda558294914de547da4b24b60",
+  "id": "a7149e761f980daa65",
+  "copy": [
+    [
+      "标题",
+      "星云读书会报名的3个步骤"
+    ],
+    [
+      "第2行",
+      "第一步，本周开放报名，填写报名表。"
+    ],
+    [
+      "第3行",
+      "第二步，提交后等待确认。"
+    ]
+  ],
+  "evidence": "虚构测试材料。星云读书会本周暂停报名，下周才恢复。恢复后填写报名表，提交后等待确认。",
+  "source_url": "",
+  "reference": "",
+  "status": "建议复核"
+}

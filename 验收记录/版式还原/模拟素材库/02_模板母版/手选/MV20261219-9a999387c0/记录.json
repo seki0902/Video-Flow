@@ -1,0 +1,63 @@
+{
+  "id": "MV20261219-9a999387c0",
+  "uid": "V20261219-9a999387c0",
+  "filename": "本地自检.mp4",
+  "source": "本地自检.mp4",
+  "original": "C:\\AI信息流视频自动生成\\验收记录\\版式还原\\模拟素材库\\01_参考片\\2026-12-19\\V20261219-9a999387c0\\原片.mp4",
+  "timeline": [
+    {
+      "start": 0.0,
+      "end": 7.9,
+      "still": 5.75
+    }
+  ],
+  "rev": 4,
+  "date": "2026-12-19T14:01:25+08:00",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-19T13:58:28+08:00",
+      "status": "候选",
+      "recipe": {
+        "kind": "table",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "3a9b004b5501ccd720c7"
+      },
+      "note": ""
+    },
+    {
+      "rev": 2,
+      "date": "2026-12-19T13:58:29+08:00",
+      "status": "可复用",
+      "recipe": {
+        "kind": "table",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "3a9b004b5501ccd720c7"
+      },
+      "note": ""
+    },
+    {
+      "rev": 3,
+      "date": "2026-12-19T14:01:25+08:00",
+      "status": "候选",
+      "recipe": {
+        "kind": "table",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "cfc3b16dcd49db26acf2"
+      },
+      "note": ""
+    }
+  ],
+  "status": "可复用",
+  "recipe": {
+    "kind": "table",
+    "seconds": 0.0,
+    "master": "",
+    "replica": "cfc3b16dcd49db26acf2"
+  },
+  "note": "",
+  "proposal": {}
+}

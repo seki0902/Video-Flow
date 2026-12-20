@@ -1,0 +1,242 @@
+[
+  [
+    {
+      "text": "拾页",
+      "rect": [
+        75,
+        63,
+        147,
+        97
+      ],
+      "font": "msyhbd.ttc",
+      "n": 36,
+      "ink": "#fcfcf3",
+      "at": 0.0,
+      "role": "brand"
+    },
+    {
+      "text": "01   /   01",
+      "rect": [
+        834,
+        70,
+        974,
+        96
+      ],
+      "font": "msyhbd.ttc",
+      "n": 29,
+      "ink": "#fcfbf1",
+      "at": 0.0,
+      "role": "page"
+    },
+    {
+      "text": "一场分享之前",
+      "rect": [
+        69,
+        196,
+        507,
+        267
+      ],
+      "font": "msyhbd.ttc",
+      "n": 73,
+      "ink": "#fdfcf3",
+      "at": 0.0,
+      "role": "title"
+    },
+    {
+      "text": "先检查这三个环节",
+      "rect": [
+        71,
+        303,
+        655,
+        374
+      ],
+      "font": "msyhbd.ttc",
+      "n": 73,
+      "ink": "#fdfcf2",
+      "at": 0.0,
+      "role": "title"
+    },
+    {
+      "text": "环节",
+      "rect": [
+        84,
+        482,
+        156,
+        516
+      ],
+      "font": "msyhbd.ttc",
+      "n": 36,
+      "ink": "#0f3336",
+      "at": 0.375,
+      "role": "header"
+    },
+    {
+      "text": "先准备",
+      "rect": [
+        339,
+        482,
+        447,
+        518
+      ],
+      "font": "msyhbd.ttc",
+      "n": 36,
+      "ink": "#0f3337",
+      "at": 0.375,
+      "role": "header"
+    },
+    {
+      "text": "再检查",
+      "rect": [
+        688,
+        482,
+        796,
+        517
+      ],
+      "font": "msyhbd.ttc",
+      "n": 36,
+      "ink": "#0f3337",
+      "at": 0.375,
+      "role": "header"
+    },
+    {
+      "text": "选题",
+      "rect": [
+        83,
+        641,
+        159,
+        678
+      ],
+      "font": "msyhbd.ttc",
+      "n": 38,
+      "ink": "#17304a",
+      "at": 0.75,
+      "role": "cell"
+    },
+    {
+      "text": "明确听众",
+      "rect": [
+        336,
+        641,
+        484,
+        678
+      ],
+      "font": "msyh.ttc",
+      "n": 37,
+      "ink": "#1a3047",
+      "at": 0.75,
+      "role": "cell"
+    },
+    {
+      "text": "写出关键问题",
+      "rect": [
+        686,
+        640,
+        914,
+        678
+      ],
+      "font": "msyhbd.ttc",
+      "n": 38,
+      "ink": "#912e35",
+      "at": 0.75,
+      "role": "cell"
+    },
+    {
+      "text": "内容",
+      "rect": [
+        81,
+        874,
+        157,
+        910
+      ],
+      "font": "msyhbd.ttc",
+      "n": 38,
+      "ink": "#15314b",
+      "at": 1.0,
+      "role": "cell"
+    },
+    {
+      "text": "挑选案例",
+      "rect": [
+        338,
+        874,
+        490,
+        911
+      ],
+      "font": "msyh.ttc",
+      "n": 38,
+      "ink": "#183149",
+      "at": 1.0,
+      "role": "cell"
+    },
+    {
+      "text": "删去重复信息",
+      "rect": [
+        687,
+        873,
+        915,
+        910
+      ],
+      "font": "msyhbd.ttc",
+      "n": 38,
+      "ink": "#922e33",
+      "at": 1.0,
+      "role": "cell"
+    },
+    {
+      "text": "试讲",
+      "rect": [
+        83,
+        1106,
+        159,
+        1142
+      ],
+      "font": "msyhbd.ttc",
+      "n": 38,
+      "ink": "#173149",
+      "at": 1.125,
+      "role": "cell"
+    },
+    {
+      "text": "记录时长",
+      "rect": [
+        338,
+        1105,
+        490,
+        1142
+      ],
+      "font": "msyh.ttc",
+      "n": 38,
+      "ink": "#193046",
+      "at": 1.125,
+      "role": "cell"
+    },
+    {
+      "text": "回听录音",
+      "rect": [
+        685,
+        1106,
+        837,
+        1142
+      ],
+      "font": "msyhbd.ttc",
+      "n": 38,
+      "ink": "#922d34",
+      "at": 1.125,
+      "role": "cell"
+    },
+    {
+      "text": "分享前自查",
+      "rect": [
+        77,
+        1314,
+        257,
+        1350
+      ],
+      "font": "msyhbd.ttc",
+      "n": 36,
+      "ink": "#fadb89",
+      "at": 1.625,
+      "role": "footer"
+    }
+  ]
+]

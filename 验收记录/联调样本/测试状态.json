@@ -1,0 +1,19 @@
+{
+  "uid": "V20261218-14cde391e7",
+  "rid": "reczz28mvHTx4uxf",
+  "新建读回": true,
+  "任务分镜上传": true,
+  "下发手选": true,
+  "版式覆盖出片回写": true,
+  "候选分镜上传": true,
+  "只登记一条": true,
+  "first": "244a3b7521301040",
+  "bid": "reczz28mvHrF97wx",
+  "重入不重复渲染": true,
+  "人工终审": true,
+  "返工与旧审批清除": true,
+  "改稿后保留原片及指定版式": true,
+  "撤销保留原记录": true,
+  "VF2模板库测试行清理": true,
+  "VF2制作任务测试行清理": true
+}

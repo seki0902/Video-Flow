@@ -1,0 +1,143 @@
+{
+  "version": 3,
+  "size": [
+    1080,
+    1440
+  ],
+  "pages": [
+    {
+      "bg": "底图-01.png",
+      "sha256": "cbc6918d33922088aa1ef91e3f66ade1d183f0f5cb676775bda598d1e4446fd9",
+      "start": 0.0,
+      "still": 2.0,
+      "seconds": 3.0,
+      "slots": [
+        {
+          "rect": [
+            200,
+            205,
+            876,
+            259
+          ],
+          "font": "arial.ttf",
+          "n": 71,
+          "ink": "#ffffff",
+          "paper": "#122940",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "center",
+          "span": 1008,
+          "limit": 246
+        },
+        {
+          "rect": [
+            243,
+            522,
+            839,
+            590
+          ],
+          "font": "Deng.ttf",
+          "n": 85,
+          "ink": "#ffffff",
+          "paper": "#122940",
+          "at": 0.0,
+          "highlight": null,
+          "role": "body",
+          "row": 0,
+          "align": "center",
+          "span": 1002,
+          "limit": 298
+        },
+        {
+          "rect": [
+            242,
+            839,
+            842,
+            907
+          ],
+          "font": "Dengb.ttf",
+          "n": 80,
+          "ink": "#ffffff",
+          "paper": "#122940",
+          "at": 0.0,
+          "highlight": null,
+          "role": "body",
+          "row": 1,
+          "align": "center",
+          "span": 1000,
+          "limit": 285
+        }
+      ],
+      "accent": null
+    },
+    {
+      "bg": "底图-02.png",
+      "sha256": "7f5b341d96c676ed022c9ed8aaaf70dd4b1d73f76a0c56d31c7af830cc0d4c6e",
+      "start": 3.0,
+      "still": 5.0,
+      "seconds": 3.0,
+      "slots": [
+        {
+          "rect": [
+            239,
+            205,
+            846,
+            274
+          ],
+          "font": "Deng.ttf",
+          "n": 81,
+          "ink": "#ffffff",
+          "paper": "#122940",
+          "at": 0.0,
+          "highlight": null,
+          "role": "title",
+          "align": "center",
+          "span": 999,
+          "limit": 271
+        },
+        {
+          "rect": [
+            133,
+            522,
+            951,
+            590
+          ],
+          "font": "Deng.ttf",
+          "n": 84,
+          "ink": "#ffffff",
+          "paper": "#122940",
+          "at": 0.0,
+          "highlight": null,
+          "role": "body",
+          "row": 0,
+          "align": "center",
+          "span": 1000,
+          "limit": 296
+        },
+        {
+          "rect": [
+            194,
+            839,
+            887,
+            907
+          ],
+          "font": "Deng.ttf",
+          "n": 85,
+          "ink": "#ffffff",
+          "paper": "#122940",
+          "at": 0.0,
+          "highlight": null,
+          "role": "body",
+          "row": 1,
+          "align": "center",
+          "span": 1003,
+          "limit": 298
+        }
+      ],
+      "accent": null
+    }
+  ],
+  "kind": "quote",
+  "warnings": []
+}

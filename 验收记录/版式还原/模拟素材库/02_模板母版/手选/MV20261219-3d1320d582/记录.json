@@ -1,0 +1,44 @@
+{
+  "id": "MV20261219-3d1320d582",
+  "uid": "V20261219-3d1320d582",
+  "filename": "竖屏实验.mp4",
+  "source": "竖屏实验.mp4",
+  "original": "C:\\AI信息流视频自动生成\\验收记录\\版式还原\\模拟素材库\\01_参考片\\2026-12-19\\V20261219-3d1320d582\\原片.mp4",
+  "timeline": [
+    {
+      "start": 0.0,
+      "end": 3.375,
+      "still": 2.625
+    },
+    {
+      "start": 3.375,
+      "end": 6.8,
+      "still": 6.0
+    }
+  ],
+  "rev": 2,
+  "date": "2026-12-19T14:00:56+08:00",
+  "history": [
+    {
+      "rev": 1,
+      "date": "2026-12-19T14:00:56+08:00",
+      "status": "候选",
+      "recipe": {
+        "kind": "quote",
+        "seconds": 0.0,
+        "master": "",
+        "replica": "32408dcb3d54e4413062"
+      },
+      "note": ""
+    }
+  ],
+  "status": "可复用",
+  "recipe": {
+    "kind": "quote",
+    "seconds": 0.0,
+    "master": "",
+    "replica": "32408dcb3d54e4413062"
+  },
+  "note": "",
+  "proposal": {}
+}

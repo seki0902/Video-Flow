@@ -1,0 +1,19 @@
+{
+  "template_id": "steps",
+  "title": "从课堂作业到\n简历上的一段经历",
+  "pages": [
+    {
+      "lines": [
+        "找出你负责的部分",
+        "写清你用的方法",
+        "找到能核实的结果",
+        "删掉空泛的形容词"
+      ],
+      "highlight": "能核实",
+      "footer": "下一次整理项目时，按这个顺序试试"
+    }
+  ],
+  "brand": "Uoffer",
+  "risk_notes": [],
+  "fact_check_passed": true
+}
