@@ -1,0 +1,14 @@
+yutt1993/auto-video-editing ebb82e7def4e8053d5cd0f43f1d96e3c9922829f
+README.md
+SKILL.md
+references/prompts/00-env-check.md
+references/prompts/01-project-setup.md
+references/prompts/02-reference-decompose.md
+references/prompts/03-material-match.md
+references/prompts/04-voice-gen.md
+references/prompts/05-preview-render.md
+references/prompts/06-jianying-draft.md
+references/workflow/directory-structure.md
+scripts/extract_features.py
+scripts/material_match.py
+scripts/shot_detect.py
