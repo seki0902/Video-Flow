@@ -1,3 +1,4 @@
 .venv/
 __pycache__/
 *.py[cod]
+/视频号下载原片/

@@ -64,7 +64,7 @@ def main():
             state=service(cfg,'stop')
             messagebox.showinfo('VideoFlow','当前任务结束后停止监听。' if state else '监听已停止。')
             return
-        paths=sys.argv[1:] or filedialog.askopenfilenames(title='选择要交给 VideoFlow 的已下载视频',initialdir=str(Path.home()/'Downloads'),
+        paths=sys.argv[1:] or filedialog.askopenfilenames(title='选择要交给 VideoFlow 的已下载视频',initialdir=cfg.get('watch_downloads',{}).get('path',str(Path.home()/'Downloads')),
                                     filetypes=[('视频','*.mp4 *.mov *.m4v *.webm')])
         if not paths:return
         quota=''
@@ -100,6 +100,9 @@ def board_url(cfg):
     token=cfg.get('base','')
     if not re.fullmatch('[A-Za-z0-9_-]+',token):raise ValueError('尚未绑定飞书生产表。')
     if u.scheme=='https' and re.fullmatch(r'[\w-]+\.feishu\.cn',u.netloc) and u.path=='/base/'+token:
+        review=cfg.get('copy_review')
+        if review and review['base']==token:
+            return u._replace(query='table='+review['table']+'&view='+review['view'],fragment='').geturl()
         return u.geturl()
     return 'https://www.feishu.cn/base/'+token
 

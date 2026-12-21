@@ -74,6 +74,11 @@ class Page:
         return ''.join(out)+'</div>'
 def compose(doc,folder):
     if (folder/'复刻.json').is_file():
+        profile=read(folder/'复刻.json')
+        if profile.get('design'):
+            import screen_layout
+            yield from screen_layout.compose(doc,profile)
+            return
         from replica import compose as reproduce
         yield from reproduce(doc,folder)
         return

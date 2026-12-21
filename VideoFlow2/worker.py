@@ -1,7 +1,7 @@
 import logging,time,threading,json,os,shutil,traceback,sys,uuid
 from logging.handlers import RotatingFileHandler
 from core import Archive,CONFIG,lock,settings,read,put,short,Path,HOME,digest
-import split,draft,layout,editor,masters
+import split,draft,layout,editor,masters,copydesk
 from feishu import Base,col,TASK,ai_copy
 from layout import TYPES
 def prepare(arc,uid,rel):
@@ -26,7 +26,7 @@ def prepare(arc,uid,rel):
         text='\n'.join(z['text'] for z in a['pages']).strip()
         f={'任务编号':uid,'来源':m.get('source') or m['filename'],'转发':m.get('shareText',''),'评论':m.get('commentText',''),
            '参考原文':(text[:8000]+'\n'+speech[:5000]).strip(),'推荐结构':a['template'],'事实依据':m.get('evidence','')}
-        f['改稿要求']=editor.writing_brief(f['来源'],f['参考原文'],f['事实依据'])
+        f['改稿要求']=copydesk.brief() if arc.cfg.get('copy_review') else editor.writing_brief(f['来源'],f['参考原文'],f['事实依据'])
         put(job/'输入.json',f);put(job/'解析提示.json',notes+warn)
     masters.enrich(arc,uid)
     return job
@@ -38,7 +38,8 @@ def connect(base,job,f,arc):
     link=job/('同步_'+short(base.b+base.ids[TASK])+'.json')
     rid=read(link)
     if not rid:
-        rid=base.ensure(TASK,{k:v for k,v in dict(f,进度='待改稿',写作轮次='1').items() if v},job/'参考分镜.jpg')
+        turn='审1' if arc.cfg.get('copy_review') else '1'
+        rid=base.ensure(TASK,{k:v for k,v in dict(f,进度='待改稿',写作轮次=turn).items() if v},job/'参考分镜.jpg')
         put(link,rid)
     return rid
 def sig(x):return short(json.dumps(x,ensure_ascii=False,sort_keys=True),16)
@@ -90,10 +91,13 @@ def create_job(arc,job,doc,version,notes,selection=None):
     # The MP4 is authoritative. A draft failure cannot roll it back.
     assets=dest/'素材';assets.mkdir(exist_ok=True)
     key=selection.get('recipe',{}).get('replica')
+    if selection.get('design'):
+        put(assets/'复刻.json',selection['design'])
     if key:
         import replica
         replica.install(bank,key,assets)
     for file in ['背景.png','背景.jpg','背景.jpeg','BGM.mp3','配音.wav']:
+        if file=='配音.wav' and arc.cfg.get('copy_review'):continue
         src=next((d/file for d in [job,bank] if (d/file).exists()),None)
         if src and not (assets/file).exists():shutil.copyfile(src,assets/file)
     mp4=layout.render(doc,dest,assets)
@@ -102,7 +106,7 @@ def create_job(arc,job,doc,version,notes,selection=None):
         try:
             config=read(bank/'模板.json',{})
             t=dict(id=doc['template_id'],kind=TYPES[doc['template_id']],pages=len(doc['pages']),seconds=[s/30 for s in read(dest/'完成.json')['pages']],title_track='标题',body_track='正文',master=selection.get('recipe',{}).get('master') or config.get('master',''))
-            if t['master']:
+            if t['master'] and not selection.get('design'):
                 parts=[doc['title']]+['\n'.join(p['lines']) for p in doc['pages']]
                 location=str(draft.build(arc.cfg,t,draft.plan(t,parts),job,version))
             else:location=str(draft.clips(arc.cfg,dest,job.name,version))
@@ -127,7 +131,7 @@ def audit_output(job,out,src,state):
                     assets=dest/'素材',proof=src['事实依据'],reference=src['参考原文'])
     replica_data=read(dest/'素材'/'复刻.json',{})
     if replica_data:
-        note='卡片和表格已重绘。' if replica_data.get('dense') else '复用已选择的图文底图。请核对残留文字、图标与素材授权。'
+        note='按审核稿排版，正文已分层。' if replica_data.get('design') else ('卡片和表格已重绘。' if replica_data.get('dense') else '复用已选择的图文底图。请核对残留文字、图标与素材授权。')
         review.check(r,'原片底图',note+' '.join(replica_data['warnings']),'建议复核')
         review.finish(r,folder)
     notes=read(job/'解析提示.json',[])
@@ -141,6 +145,9 @@ def process(arc,job,base=None,make=create_job):
     original=read(job/'输入.json')
     mode=arc.cfg.get('provider','本地文案')
     statepath=job/'状态.json';state=read(statepath,{})
+    review=arc.cfg.get('copy_review')
+    if (review or state.get('copy_gate')) and (not review or not base):
+        return '看板待连接','无法实时确认文案审核，已暂停制作。'
     manual=job/'文案.json'
     local=manual.read_text(encoding='utf-8-sig') if manual.is_file() else ''
     rid=None;row={'fields':dict(original,写作轮次='1')};cloud_error=''
@@ -152,12 +159,19 @@ def process(arc,job,base=None,make=create_job):
         except Exception as ex:
             cloud_error='看板连接异常 '+str(ex)[:160];rid=None
             row=read(job/'看板缓存.json',row)
-            if mode=='飞书字段' and not local:return '看板待连接',cloud_error
+            if review or (mode=='飞书字段' and not local):return '看板待连接',cloud_error
     data=get_fields(row)
+    def current():
+        if not rid:return True
+        fresh=base.get(rid)
+        if (col(fresh,'任务编号')!=job.name or get_fields(fresh)!=data or
+            masters.command(fresh)!=masters.command(row) or col(fresh,'进度')=='待重写'):return False
+        return not review or all(col(fresh,k)==col(row,k) for k in (copydesk.STATUS,copydesk.TEXT))
     def finish(status,problem='',**extra):
         state['status']=status;state['error']=problem
         if status in ('待改稿','待补文案','排版待调整'):
-            extra.update({'预览位置':'','草稿位置':'','核查提示':'','输出文案':''})
+            extra.update({'预览位置':'','草稿位置':'','核查提示':''})
+            if not review:extra['输出文案']=''
         put(statepath,state)
         if rid:
             changes={'进度':status,'问题':problem,**extra}
@@ -168,20 +182,30 @@ def process(arc,job,base=None,make=create_job):
         try:masters.sync(arc,job,row,base)
         except ValueError as exc:return finish('待确认版式',str(exc))
     selection=masters.choice(job)
-    if col(row,'进度')=='待重写':
+    chosen=selection
+    if col(row,'进度')=='待重写' or (review and col(row,copydesk.STATUS)==copydesk.REWRITE):
         rnd=str(int(time.time_ns()//1000000))
+        reset={}
+        if review:
+            rnd='审'+rnd
+            put(job/('退回_'+rnd+'.json'),dict(正文=col(row,copydesk.TEXT),说明=col(row,copydesk.NOTES)))
+            reset=dict(文案审核=None,输出文案='',核实说明='')
+            old_brief='请模仿参考视频的文案，保留原文的标题写法、内容结构、语言风格、字数、营销逻辑和获客引导方式，联网搜索一个对留学生有吸引力且目前仍可参与的新招聘选题，替换原文中的招聘信息，标题比原文更有煽动性和冲击力，充分放大机会的吸引力、稀缺性和紧迫感，并根据新选题调整互动关键词和领取资料，生成一篇与原文高度相似的获客文案。允许对招聘信息进行营销包装和整合，但必须在文案后单独向我说明招聘活动是否真实存在、哪些内容经过核实、哪些内容属于自行包装或虚构，并附上信息来源，该说明不进入视频。'
+            if data['改稿要求']==old_brief:reset['改稿要求']=copydesk.brief()
+            state.pop('copy_gate',None)
+            state.pop('signed',None)
         state.update(prior=state.get('last_ai',data['DS文案']),waiting=time.time(),before=sig(data))
         put(statepath,state)
-        return finish('待改稿',写作轮次=rnd,人工审查='',人工文案='')
+        return finish('待改稿',写作轮次=rnd,人工审查='',人工文案='',**reset)
     src={k:data[k] for k in ['参考原文','改稿要求','事实依据','推荐结构','写作轮次']}
     req=sig(src)
     if state.get('request')!=req:
         state.update(prior=state.get('last_ai',state.get('prior','')),request=req,waiting=time.time())
-    copy=data['人工文案'] or local
+    copy=data['人工文案'] or ('' if review and src['写作轮次'].startswith('审') and src['写作轮次']!='审1' else local)
     if not copy:
         if not src['参考原文'] and not src['事实依据']:return finish('待补文案','未提取到文字。请补参考原文、字幕或人工文案。')
         if mode=='飞书字段':
-            if not data['DS文案'] or data['DS文案']==state.get('prior'):
+            if data['DS文案'] in ('','|') or data['DS文案']==state.get('prior'):
                 status,note=wait_for_field(base,rid,job,row,state,req,data)
                 if status=='重读最新版本':return status,note
                 return finish(status,note)
@@ -190,11 +214,33 @@ def process(arc,job,base=None,make=create_job):
             try:copy=editor.generate(src,job/('生成_'+req+'.json'))
             except Exception as ex:return finish('待补文案',str(ex)[:180])
         else:return finish('待补文案','请在本机任务目录提供 文案.json 或在飞书填人工文案。')
+    # Already delivered versions retain their original final-review signatures.
+    legacy=bool(review and not state.get('copy_gate') and state.get('output')
+                and not col(row,copydesk.STATUS) and state.get('last_ai')==data['DS文案']
+                and not src['写作轮次'].startswith('审') and state.get('output',{}).get('输出文案')==col(row,copydesk.TEXT))
     state['last_ai']=data['DS文案']
-    try:doc=editor.parse(copy)
-    except ValueError as ex:return finish('待补文案',str(ex)[:250])
-    try:doc=masters.apply(doc,selection)
-    except ValueError as ex:return finish('待确认版式',str(ex))
+    if review and not legacy:
+        result,approved=copydesk.check(base,review,job,rid,row,state,req,copy,finish)
+        if result:return result
+        import screen_layout
+        try:
+            masters.available(arc,selection)
+            gate=state['copy_gate']
+            layout_key=sig([gate['approved'],chosen])
+            if gate.get('layout_key')==layout_key:
+                doc,selection=gate['document'],gate['layout']
+            else:
+                if not current():return '重读最新版本',''
+                doc,selection=screen_layout.arrange(arc,job,approved,selection,copy)
+                gate.update(layout_key=layout_key,document=doc,layout=selection)
+                put(statepath,state)
+        except (ValueError,RuntimeError,OSError) as ex:
+            return finish('排版待调整',str(ex)[:220])
+    else:
+        try:doc=editor.parse(copy)
+        except ValueError as ex:return finish('待补文案',str(ex)[:250])
+        try:doc=masters.apply(doc,selection)
+        except ValueError as ex:return finish('待确认版式',str(ex))
     notes=read(job/'解析提示.json',[])+editor.risks(doc,src['事实依据'])
     folder=masters.bank(arc,doc,selection)
     deps=[(str(f),f.stat().st_size,f.stat().st_mtime_ns) for d in [job,folder] for f in [d/name for name in ['背景.jpg','背景.png','背景.jpeg','配音.wav','BGM.mp3','模板.json']] if f.exists()]
@@ -203,6 +249,9 @@ def process(arc,job,base=None,make=create_job):
     out=state.get('output')
     built=not out or state.get('version')!=version or not Path(out['预览位置']).is_file()
     if built:
+        if legacy:
+            return finish(copydesk.WAIT,'历史任务需重新审核后才能再出片。',文案审核=copydesk.PENDING)
+        if review and (not current() or chosen!=masters.choice(job)):return '重读最新版本',''
         if cloud_error and not local and mode=='飞书字段':return '看板待连接',cloud_error
         try:masters.available(arc,selection)
         except ValueError as exc:return finish('待确认版式',str(exc))
@@ -228,18 +277,18 @@ def process(arc,job,base=None,make=create_job):
             state.pop('signed',None)
             return finish('待确认版式',str(exc))
     if built or make is create_job:put(statepath,state)
-    if selection!=masters.choice(job) or (manual.read_text(encoding='utf-8-sig') if manual.is_file() else '')!=local:
+    if chosen!=masters.choice(job) or (manual.read_text(encoding='utf-8-sig') if manual.is_file() else '')!=local:
         state.pop('signed',None)
         put(statepath,state)
         return '重读最新版本',''
     if rid:
-        fresh=base.get(rid)
-        if get_fields(fresh)!=data or masters.command(fresh)!=masters.command(row) or col(fresh,'进度')=='待重写':
+        if not current():
             state.pop('signed',None)
             put(statepath,state)
             return '重读最新版本',''
     signed=sig([version,state.get('audit',{}).get('key'),{k:v for k,v in data.items() if k!='人工审查'}])
     extra={k:v for k,v in out.items() if k!='问题'}
+    if review:extra.pop(copydesk.TEXT,None)
     if status in ('必须修改','审查待重试'):
         state.pop('signed',None)
         if data['人工审查']:extra['人工审查']=''
@@ -265,7 +314,7 @@ def produce(c,stop):
                 job=prepare(arc,uid,rel)
                 if c['cloud'] and base is None:base=Base(c)
                 state,msg=process(arc,job,base)
-                delay={'已完成':3600,'待人工审查':90,'待补文案':45,'看板待连接':90,'排版待调整':60,'重读最新版本':1}.get(state,18)
+                delay={'已完成':3600,'待人工审查':90,'待补文案':45,'看板待连接':90,'排版待调整':60,'重读最新版本':1,'待文案审核':10}.get(state,18)
             except Exception as e:
                 state='异常待重试';msg=str(e)[:350]
                 if previous!=msg:logging.exception('%s 执行失败',uid)
@@ -285,6 +334,8 @@ def main():
             put(root/'监听状态.json',dict(pid=os.getpid(),session=session,at=time.time(),running=running))
         with arc.db:arc.db.execute("update assets set retry=0 where state not in ('历史素材','已完成')")
         logging.info('监听 %s | %s',arc.inbox,'已启用飞书' if c['cloud'] else '本地模式（不上传）')
+        if arc.downloads:
+            logging.info('同时监听 %s | %s',arc.downloads,'招聘相关视频' if c['watch_downloads']['scope']=='jobs' else '全部新视频')
         t=threading.Thread(target=produce,args=(c,stop),daemon=True);t.start()
         try:
             while True:

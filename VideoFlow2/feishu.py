@@ -84,6 +84,10 @@ class Base:
             missing=set(names.split())-fields
             if missing:raise ValueError(name+' 缺少字段 '+'、'.join(sorted(missing)))
             if name==TASK and not create and self.c.get('provider')=='飞书字段' and 'DS文案' not in fields:raise ValueError('请增加 DS文案 字段。')
+            review=self.c.get('copy_review')
+            if name==TASK and review and self.b==review['base']:
+                if self.ids[name]!=review['table'] or self.c['app']!=review['app'] or not {'文案审核','核实说明'}<=fields:
+                    raise ValueError('文案审核表或申请人绑定发生变化，已暂停出片。')
     def photo(self,path):
         if self.cli:
             fields=dict(file_name=path.name,parent_type='bitable_image',parent_node=self.b,
