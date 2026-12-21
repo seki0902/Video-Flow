@@ -226,3 +226,77 @@ DeepSeek Harness  |  本轮复刻开发   C:\AI信息流视频自动生成\DeepS
 
 ### 测试执行说明
 本会话的 `pwsh` 工具在任何命令执行前均被本地沙箱 ACL 错误阻止（`Win32Error 5 grantWrite`），多次重试仍失败，因此**自动化测试未能实际运行，未虚报通过数量**。请在项目真实依赖环境中执行 `复刻开发交付.md` 中的测试命令及 `local_rebuild.py` 实测。
+16:12:35 DeepSeek Harness 返修1
+16:12:40 glob 
+16:12:40 grep 
+16:12:41 read VideoFlow2\local_pipeline.py
+16:12:41 read VideoFlow2\test_local_rebuild.py
+16:12:44 grep 
+16:12:44 grep 
+16:12:47 read VideoFlow2\rea_bridge.py
+16:12:47 read VideoFlow2\draft.py
+16:12:50 grep 
+16:12:50 grep 
+16:12:57 glob 
+16:12:57 grep 
+16:13:08 edit VideoFlow2\local_pipeline.py
+16:13:12 edit VideoFlow2\test_local_rebuild.py
+16:13:13 edit VideoFlow2\local_pipeline.py
+16:13:14 edit VideoFlow2\test_local_rebuild.py
+16:13:16 read VideoFlow2\local_pipeline.py
+16:13:16 read VideoFlow2\test_local_rebuild.py
+16:13:19 {'kind': 'completed'}已完成，仅修改 `VideoFlow2/local_pipeline.py` 与其测试文件 `VideoFlow2/test_local_rebuild.py`：
+
+- `build_scene_from_observations` 现在会保留 `kind` 为 `title` 或 `huazi`、且 `part_of_picture=true` 的图文卡片候选；同时把 `kind=scene` 的 cue，以及 `part_of_picture` 为 true、但 `kind` 不是 `title`/`huazi` 的普通画面字继续排除。
+- 对上述保留下来的不确定图文候选，会做两处标注：在 slot 的 evidence 中写入 `part_of_picture` 与 `selection_uncertain` 字段；另外新增一条 `analysis.part_of_picture_uncertainty` gap，注明需人工核对，说明保留依据与不确定性。
+- 新增测试覆盖 540x960、`title` 从 0 到 3.2 秒、`huazi` 从 0.4 到 3.2 秒的纯色图文卡片场景，验证这两个 cue 均被保留、起止时间正确，并且普通 `part_of_picture` 文字和 `scene` 字仍被排除。
+- 已核查 `draft.py` 中写入草稿时使用的 pyJianYingDraft 0.3.1 接口，未修改其他模块。
+16:14:51 DeepSeek Harness 返修2
+16:14:55 glob 
+16:14:55 glob 
+16:14:56 read VideoFlow2/local_inpaint.py
+16:14:56 grep 
+16:15:11 read VideoFlow2/test_local_rebuild.py
+16:15:25 edit VideoFlow2/local_inpaint.py
+16:15:25 edit VideoFlow2/local_inpaint.py
+16:15:25 edit VideoFlow2/local_inpaint.py
+16:15:35 write VideoFlow2/test_local_inpaint_uniform.py
+16:15:41 edit VideoFlow2/test_local_inpaint_uniform.py
+16:15:44 {'kind': 'completed'}已只修改 `VideoFlow2/local_inpaint.py`，并新增回归测试文件 `VideoFlow2/test_local_inpaint_uniform.py`。
+
+修改要点：
+- 在 `VideoFlow2/local_inpaint.py` 中新增 `_expand_repair_box` 和 `_repair_uniform_text`：
+  - 将检测框向外扩展，以覆盖移动造成的偏移和文字边缘；
+  - 采样检测框外围的环带区域，并用中位数判断该区域是否为均匀纯色背景；
+  - 在均匀背景上，只替换与局部中位背景色差异明显的文字像素，并向外扩展边缘覆盖抗锯齿残留，不使用矩形整块涂抹；
+  - 对复杂背景返回失败，保留原有 OpenCV Telea 几何修补路径，避免纯色矩形涂抹。
+- `_local_inpaint` 逐框优先尝试均匀背景修补，仅在需要时对剩余检测框执行 Telea 修补，并记录 `uniform_repairs` 统计。
+- 新增测试覆盖：
+  - 在蓝底、黄标题、白正文的合成场景中，紧贴文字的检测框也能在边缘留下零残留；
+  - 复杂棋盘格背景不会被纯色填充；
+  - 540×960 蓝底、移动双文字轨视频经端到端修补后，残留像素阈值回归验证。
+16:16:48 DeepSeek Harness 返修3
+16:16:50 glob 
+16:16:50 glob 
+16:16:52 read VideoFlow2\local_inpaint.py
+16:16:52 read VideoFlow2\test_local_inpaint_uniform.py
+16:17:07 grep 
+16:17:07 glob 
+16:18:05 edit VideoFlow2\local_inpaint.py
+16:18:16 edit VideoFlow2\local_inpaint.py
+16:18:16 edit VideoFlow2\local_inpaint.py
+16:18:17 read VideoFlow2\local_inpaint.py
+16:18:26 {'kind': 'completed'}已仅修改 `VideoFlow2/local_inpaint.py`，未改动测试文件。
+
+修正内容：
+- 统一 `_repair_uniform_text` 和 `_expand_repair_box` 的参数格式：接受测试传入的 `[x, y, w, h]`，并修正 `_local_inpaint` 内部调用时传参不一致的问题。
+- 让 `_frame_boxes` 结合有效跟踪点的时间范围，避免字幕 cue 结束边界略早时，最后几帧的文字未被处理。
+- 增强纯色背景去文字处理：
+  - 环带被文字或压缩产生的伪影污染时，逐步扩大 padding，直到环带可靠均匀。
+  - 对绝对纯色底增加全局颜色辅助确认。
+  - 复杂背景仍返回 `False`，保持原帧不变并回退到几何修复。
+  - 保留差值阈值和膨胀蒙版，避免整块涂抹。
+DeepSeek Harness 开发及返修已结束。140 项测试通过。当前仅通过合成片结构测试，尚未通过真实 1:1 验收。
+输入为新生成的 540×960、25 fps、80 帧无声 MP4。临时隔离环境使用固定版 rea-video 9512756、实际 OCR、FFmpeg 和 pyJianYingDraft 0.3.1。未改生产环境。
+标题 0 秒起，正文 0.4 秒起，均于 3.2 秒结束。两段文字准确，逐一替换时另一段不变。标题写入 4 个水平关键帧，首末位移折合 20 像素。纯色底片 80 帧逐帧扫描，相对背景任一通道差值大于 50 的像素数为零。该指标仅适用于本次纯色样例。
+春天的城市_测试草稿已重定位底片路径。原始输出留档保留临时路径。未完成字体和字号标定、真实复杂背景、原声、剪映界面打开与重开，以及飞书联调。不得据此判定通过上线验收。

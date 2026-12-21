@@ -59,6 +59,18 @@ def _approved_from_snapshot(snap):
     return {e['id']: {r['id']: r['text'] for r in e['runs']} for e in slots}
 
 
+def _frozen_project(snap, source_info=None, master_info=None):
+    """Return (root, manifest_sha256) for the frozen source/master of a snapshot."""
+    obj = snap['snapshot']
+    if master_info:
+        return Path(master_info['root_path']), master_info.get('manifest_sha256')
+    if snap.get('master_no') is not None and obj.get('master_root'):
+        return Path(obj['master_root']), obj.get('master_manifest_sha256')
+    if source_info:
+        return Path(source_info['root_path']), source_info.get('manifest_sha256')
+    return Path(obj['source_root']), obj.get('source_manifest_sha256')
+
+
 def verify_delivery(arc, delivery_key, *, snapshot_id=None, bindings=None, approved=None,
                     source_info=None, master_info=None):
     """Check target draft structurally, bindings, assets and source/master digest."""
@@ -67,13 +79,9 @@ def verify_delivery(arc, delivery_key, *, snapshot_id=None, bindings=None, appro
     target = Path(row['target_path'])
     if not target.is_dir():
         raise DeliveryBlocked('DELIVERY_MISSING', '交付目录缺失')
+    frozen_root, frozen_manifest = _frozen_project(snap, source_info, master_info)
     if bindings is None:
-        if master_info:
-            bindings = read(Path(master_info['root_path']) / draft.BINDINGS)
-        elif source_info:
-            bindings = read(Path(source_info['root_path']) / draft.BINDINGS)
-        else:
-            bindings = read(Path(snap['snapshot']['source_root']) / draft.BINDINGS)
+        bindings = read(frozen_root / draft.BINDINGS)
     if approved is None:
         approved = _approved_from_snapshot(snap)
     if source_info:
@@ -84,8 +92,11 @@ def verify_delivery(arc, delivery_key, *, snapshot_id=None, bindings=None, appro
         m_root = Path(master_info['root_path'])
         if draft.project_manifest(m_root)['sha256'] != master_info['manifest_sha256']:
             raise DeliveryBlocked('MASTER_CHANGED', '母版摘要已变化，拒绝登记交付')
-    base_root = Path(master_info['root_path']) if master_info else (
-        Path(source_info['root_path']) if source_info else Path(snap['snapshot']['source_root']))
+    elif (snap.get('master_no') is not None and snap['snapshot'].get('master_root')
+          and not master_info):
+        if not frozen_manifest or draft.project_manifest(frozen_root)['sha256'] != frozen_manifest:
+            raise DeliveryBlocked('MASTER_CHANGED', '快照母版摘要与冻结版本不一致')
+    base_root = frozen_root
     original = read(base_root / draft.DRAFT)
     written = read(target / draft.DRAFT)
     try:
@@ -156,11 +167,9 @@ def deliver_copy(arc, job_id, snapshot_id, *, drafts_root, project_name_override
     if target.parent != drafts_root.resolve():
         raise DeliveryBlocked('PROJECT_NAME_INVALID', '工程名不能包含路径')
     copy_obj = snap['snapshot'].get('copy', snap['snapshot'])
+    base_root, expected_manifest = _frozen_project(snap, source_info, master_info)
     if bindings is None:
-        source_root = (Path(master_info['root_path']) if master_info
-                       else Path(source_info['root_path']) if source_info
-                       else Path(snap['snapshot']['source_root']))
-        bindings = read(source_root / draft.BINDINGS)
+        bindings = read(base_root / draft.BINDINGS)
     if approved is None:
         approved = _approved_from_snapshot(snap)
     if source_info:
@@ -169,11 +178,11 @@ def deliver_copy(arc, job_id, snapshot_id, *, drafts_root, project_name_override
     if master_info:
         if draft.project_manifest(Path(master_info['root_path']))['sha256'] != master_info['manifest_sha256']:
             raise DeliveryBlocked('MASTER_CHANGED', '母版摘要与冻结版本不一致')
-    base_root = (Path(master_info['root_path']) if master_info
-                 else Path(source_info['root_path']) if source_info
-                 else Path(snap['snapshot']['source_root']))
-    expected_manifest = master_info['manifest_sha256'] if master_info else (
-        source_info['manifest_sha256'] if source_info else draft.project_manifest(base_root)['sha256'])
+    elif (snap.get('master_no') is not None and snap['snapshot'].get('master_root')
+          and not master_info):
+        if not expected_manifest or draft.project_manifest(base_root)['sha256'] != expected_manifest:
+            raise DeliveryBlocked('MASTER_CHANGED', '快照母版摘要与冻结版本不一致')
+    expected_manifest = expected_manifest or draft.project_manifest(base_root)['sha256']
 
     # Register STAGING before touching files, but never hold a transaction during file IO.
     row = stage_row or state.create_delivery(arc.db, key, snapshot_id, str(target), version_no, job_id, 'STAGING')

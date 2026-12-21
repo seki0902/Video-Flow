@@ -19,6 +19,7 @@ from pathlib import Path
 
 import draft
 import local_inpaint
+import local_refine
 import local_tracking
 import rea_bridge
 import scene as scene_mod
@@ -113,10 +114,24 @@ def build_scene_from_observations(norm, *, job_id, source_hash, frame_w, frame_h
     gaps = []
     included = []
     for cue in sorted(norm['cues'], key=lambda c: (c['t0_s'], c['bbox'][1], c['bbox'][0])):
-        if cue.get('part_of_picture') or cue.get('kind') == 'scene':
+        raw_kind = str(cue.get('kind') or 'text')
+        kind_norm = raw_kind.strip().lower()
+        part_of_picture = bool(cue.get('part_of_picture'))
+        # rea-video marks baked-in text as part_of_picture even on pure-colour
+        # graphic cards whose cues are explicitly typed title/huazi.  Keep those
+        # explicit graphic-card candidates as editable text, while scene text and
+        # ordinary picture text (subtitle/text/label/... marked part_of_picture)
+        # stay excluded.
+        explicit_card = kind_norm in ('title', 'huazi')
+        if kind_norm == 'scene' or (part_of_picture and not explicit_card):
             gaps.append(dict(slot_id=None, field='analysis.excluded_scene_text',
-                             reason='画面内文字（kind=scene 或 part_of_picture）不是后期文字层，未生成独立文字轨',
-                             source_id=cue['id'], text=cue['text'], range_s=[cue['t0_s'], cue['t1_s']]))
+                             reason=('画面内文字（kind=scene）不是后期文字层，未生成独立文字轨'
+                                     if kind_norm == 'scene' else
+                                     '画面内文字（part_of_picture=true 且 kind=%s 非 title/huazi 图文候选）'
+                                     '不是后期文字层，未生成独立文字轨' % raw_kind),
+                             source_id=cue['id'], kind=cue.get('kind'),
+                             part_of_picture=part_of_picture,
+                             text=cue['text'], range_s=[cue['t0_s'], cue['t1_s']]))
             continue
         included.append(cue)
     for idx, cue in enumerate(included, 1):
@@ -128,6 +143,17 @@ def build_scene_from_observations(norm, *, job_id, source_hash, frame_w, frame_h
         text = '\n'.join(str(x) for x in lines if str(x) != '')
         if not text.strip():
             continue
+        if cue.get('part_of_picture'):
+            # Kept despite part_of_picture=true: record the classification
+            # uncertainty explicitly so downstream report/review can see it.
+            gaps.append(dict(slot_id=sid, field='analysis.part_of_picture_uncertainty',
+                             level='manual', source_id=cue['id'], kind=cue.get('kind'),
+                             part_of_picture=True, text=cue['text'],
+                             range_s=[cue['t0_s'], cue['t1_s']],
+                             reason='rea-video 将该 cue 标记为 part_of_picture=true（可能为画面内图文卡片），'
+                                    '但 kind=%s 属于明确图文候选，已保留为独立文字层；'
+                                    '是否为后期文字层及去字/拆分方式存在不确定性，需人工核对'
+                                    % str(cue.get('kind') or 'text')))
         t0_us = int(round(cue['t0_s'] * 1e6))
         t1_us = int(round(cue['t1_s'] * 1e6))
         t0_us = max(0, min(duration_us - 1, t0_us))
@@ -161,7 +187,9 @@ def build_scene_from_observations(norm, *, job_id, source_hash, frame_w, frame_h
             runs=[dict(id='r1', range=[0, len(text)], style_id=style_id)],
             motion=[], keys=[],
             evidence=dict(
-                source='rea-video', cue_id=cue['id'], kind=cue.get('kind'),
+                source=cue.get('source') or 'rea-video', cue_id=cue['id'], kind=cue.get('kind'),
+                part_of_picture=bool(cue.get('part_of_picture')),
+                selection_uncertain=bool(cue.get('part_of_picture')),
                 raw_bbox_normalized=list(cue['bbox']),
                 raw_bbox_median_normalized=list(nm),
                 raw_line_h_normalized=cue['line_h'],
@@ -170,6 +198,9 @@ def build_scene_from_observations(norm, *, job_id, source_hash, frame_w, frame_h
                 anim_in=cue.get('anim_in'), anim_out=cue.get('anim_out'),
                 mid_motion=bool(cue.get('mid_motion')),
                 lines=list(lines),
+                **({'ocr_confidence': cue.get('ocr_confidence'),
+                    'ocr_line_boxes_normalized': cue.get('ocr_line_boxes')}
+                   if cue.get('source') == 'supplement_ocr' else {}),
             ),
         )
         if abs(float(cue.get('angle') or 0.0)) >= 0.5:
@@ -202,6 +233,13 @@ def build_scene_from_observations(norm, *, job_id, source_hash, frame_w, frame_h
             reveal=bool(cue.get('reveal')),
             anim_in=cue.get('anim_in'), anim_out=cue.get('anim_out'),
             mid_motion=bool(cue.get('mid_motion')),
+            source=cue.get('source') or 'rea-video',
+            **({'ocr_confidence': cue.get('ocr_confidence'),
+                'ocr_line_boxes_px': [[int(round(lb[0] * frame_w)), int(round(lb[1] * frame_h)),
+                                       max(1, int(round(lb[2] * frame_w))),
+                                       max(1, int(round(lb[3] * frame_h)))]
+                                      for lb in (cue.get('ocr_line_boxes') or [])]}
+               if cue.get('source') == 'supplement_ocr' else {}),
         ))
     gaps.append(dict(slot_id=None, field='style.calibration',
                      reason='字号/描边/底框映射使用未在目标剪映实机标定的默认系数，需人工核对',
@@ -321,8 +359,8 @@ def _fps_fraction(fps):
 
 def build_local_original(source_video, project_dir, assets_dir, *, job_id, jy=None,
                          cfg=None, profile=None, analysis_dir=None, rea_runner=None,
-                         inpaint_runner=None, tracking_fn=None, rea_timeout=3600,
-                         track_fps=10.0):
+                         inpaint_runner=None, tracking_fn=None, ocr_runner=None,
+                         rea_timeout=3600, track_fps=10.0):
     """Build a full original project from one source video.
 
     Returns dict with root, scene, bindings, manifest, report, gaps, assets_dir.
@@ -380,16 +418,26 @@ def build_local_original(source_video, project_dir, assets_dir, *, job_id, jy=No
         norm, diag = rea_bridge.validate_breakdown(breakdown)
     except rea_bridge.ReaAnalysisError as exc:
         raise LocalRebuildError('LOCAL_ANALYSIS_INVALID', str(exc)) from exc
-    if not norm['cues']:
-        raise LocalRebuildError(
-            'LOCAL_NO_TEXT_CUES',
-            'rea-video 未在该视频中检出可重建的文字层（OCR 可能未安装或画面无文字）',
-            dict(diagnostics=diag, ocr=norm.get('ocr')))
     src = norm['source']
     frame_w = int(src['display_width'])
     frame_h = int(src['display_height'])
     fps_num, fps_den = _fps_fraction(src['fps'])
     duration_us = int(round(src['duration'] * 1e6))
+    # 1b) supplementary stable-page OCR (production default; injectable in tests)
+    norm, ocr_report = local_refine.supplement_norm_cues(
+        source_video, src, norm, ocr_runner=ocr_runner, cfg=cfg or {})
+    ocr_gaps = []
+    if ocr_report.get('status') in ('unavailable', 'failed', 'invalid_source',
+                                    'scan_unavailable'):
+        ocr_gaps.append(dict(slot_id=None, field='analysis.supplement_ocr',
+                             reason='稳定页补充 OCR 未生效，已沿用现有 rea-video 结果: '
+                                    + '; '.join(ocr_report.get('notes') or [])[:240],
+                             status=ocr_report.get('status')))
+    if not norm.get('cues'):
+        raise LocalRebuildError(
+            'LOCAL_NO_TEXT_CUES',
+            'rea-video 与补充 OCR 均未在该视频中检出可重建的文字层（OCR 可能未安装或画面无文字）',
+            dict(diagnostics=diag, ocr=norm.get('ocr'), ocr_supplement=ocr_report))
     styles, slots, cues, gaps = build_scene_from_observations(
         norm, job_id=job_id, source_hash=source_hash,
         frame_w=frame_w, frame_h=frame_h, frame_fps=fps_num, frame_fps_den=fps_den,
@@ -397,6 +445,15 @@ def build_local_original(source_video, project_dir, assets_dir, *, job_id, jy=No
     if not slots:
         raise LocalRebuildError('LOCAL_NO_TEXT_CUES', '所有检出文字都被排除（无语义文字层）',
                                 dict(diagnostics=diag))
+    gaps.extend(ocr_gaps)
+    slot_by_cue = {s.get('evidence', {}).get('cue_id'): s['slot_id'] for s in slots}
+    for item in ocr_report.get('added') or []:
+        gaps.append(dict(slot_id=slot_by_cue.get(item.get('id')),
+                         field='analysis.ocr_supplement',
+                         reason='补充 OCR 从稳定页补入漏字字位，已按行细化并与原有多行/场景标记去重；'
+                                '文字颜色/字体/精确出入场仍需人工核对',
+                         added_lines=item.get('lines_count'),
+                         range_s=[item.get('t0_s'), item.get('t1_s')]))
     # 2) real trajectory tracking on source frames
     try:
         if tracking_fn is not None:
@@ -466,11 +523,13 @@ def build_local_original(source_video, project_dir, assets_dir, *, job_id, jy=No
                               warnings=diag.get('warnings'), cue_count=diag.get('cue_count'),
                               raw_cue_count=diag.get('raw_cue_count'),
                               motion_shots=diag.get('motion_shots')),
+        ocr_supplement=ocr_report,
         inpaint=dict(engine=clean.get('engine'), method=clean.get('method'),
                      mask_file=_rel(clean['mask_path']) if clean.get('mask_path') else None,
                      with_audio=_rel(clean['with_audio_path']) if clean.get('with_audio_path') else None,
                      audio_method=clean.get('audio_method'),
-                     audio_lossless=bool(clean.get('audio_lossless'))),
+                     audio_lossless=bool(clean.get('audio_lossless')),
+                     clean_frame=clean.get('clean_frame')),
         styles=dict(calibration=_SIZE_CALIBRATION),
         gaps=gaps,
         provenance=dict(
@@ -515,13 +574,15 @@ def build_local_original(source_video, project_dir, assets_dir, *, job_id, jy=No
                              for s in scene_obj['slots']],
                       note='数值曲线仅来自逐帧跟踪；低置信/遮挡时段已列入 gaps'),
         inpaint=meta['inpaint'], audio=clean.get('audio_path'),
+        ocr_supplement=ocr_report,
         gaps=gaps,
         writer=dict(library='pyJianYingDraft==0.3.1', gaps=writer_gaps),
         limits=[
             '字体族未识别，使用系统默认字体',
             '字号/描边/底框 UI 值使用未标定系数，需要目标剪映人工核对',
             '并非所有动画都能还原：遮挡、逐字颜色变化、复杂花字/渐变/多色区间、旋转曲线列为缺口',
-            '本地 OpenCV 补底为几何矩形修补；VSR 输出也不提供可逆证明',
+            '补充 OCR 只在持续稳定页面生效，识别文字颜色/字体/精确出入场仍需人工核对；动态画面可能漏检',
+            '本地 OpenCV 补底为几何矩形修补/经证据校验的空帧局部补底；复杂背景证据不足时回退，VSR 输出也不提供可逆证明',
             '未在目标剪映实机完成打开/改字/隐藏文字/保存重开验证，one_to_one_claim=false',
         ],
         replication=meta['replication'],

@@ -423,6 +423,38 @@ def _apply_built_style_ranges(doc, bindings, scene):
     return doc
 
 
+def _finalize_draft_identity(stage_dir, duration_us):
+    """Write unique draft identity and real folder/duration into draft metadata."""
+    stage_dir = Path(stage_dir)
+    meta_path = stage_dir / META_INFO
+    if not meta_path.is_file():
+        return None
+    try:
+        meta = read(meta_path)
+    except ValueError:
+        meta = {}
+    if not isinstance(meta, dict):
+        meta = {}
+    draft_id = str(uuid.uuid4()).upper()
+    resolved = stage_dir.resolve()
+    meta['draft_id'] = draft_id
+    meta['draft_name'] = stage_dir.name
+    meta['draft_fold_path'] = str(resolved)
+    meta['draft_root_path'] = str(resolved.parent)
+    meta['tm_duration'] = int(duration_us)
+    put(meta_path, meta)
+    doc_path = stage_dir / DRAFT
+    doc = read(doc_path)
+    if isinstance(doc, dict):
+        doc['id'] = draft_id
+        if 'draft_id' in doc:
+            doc['draft_id'] = draft_id
+        if 'name' in doc:
+            doc['name'] = stage_dir.name
+        put(doc_path, doc)
+    return draft_id
+
+
 def build_original(scene, stage_dir, *, jy=None, profile=None, media_root=None):
     """Build a first original draft from a validated structured scene.
 
@@ -626,6 +658,10 @@ def build_original(scene, stage_dir, *, jy=None, profile=None, media_root=None):
                                         draft_fold_path=str(stage_dir), platform='windows'))
     if not (stage_dir / DRAFT).is_file():
         raise ValueError('草稿库未写出 draft_content.json')
+    # pyJianYingDraft copies a blank draft_meta_info template (fixed draft_id,
+    # empty name/fold path/duration).  Give every new draft its own identity
+    # so multiple drafts coexist and Jianying can locate the folder.
+    _finalize_draft_identity(stage_dir, canvas['duration_us'])
 
     doc = read(stage_dir / DRAFT)
     if not isinstance(doc, dict) or not doc.get('tracks'):

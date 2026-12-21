@@ -8,6 +8,8 @@ real source is not available the task stays in a diagnosable pending state.
 import json
 import logging
 import os
+import re
+import shutil
 import sys
 import threading
 import time
@@ -25,7 +27,9 @@ import masters
 import provider
 import scene as scene_mod
 import state
-from feishu import Base, TASK, EDIT, SNAPSHOT, col, col_raw, ai_copy
+from feishu import Base, TASK, EDIT, SNAPSHOT, NAMES, EXTRA, col, col_raw, ai_copy
+
+TASK_FIELDS = set((NAMES[TASK] + ' ' + EXTRA[TASK]).split())
 
 
 def prepare(arc, uid, rel):
@@ -53,7 +57,13 @@ def connect(base, job, fields, arc):
     link = job / ('同步_' + short(base.b + base.ids[TASK]) + '.json')
     rid = read(link)
     if not rid:
-        rid = base.ensure(TASK, {k: v for k, v in fields.items() if v not in ('', None)}, None)
+        allowed = set(TASK_FIELDS)
+        board_fields = (getattr(base, 'fields', None) or {}).get(TASK)
+        if board_fields:
+            allowed &= set(board_fields)
+        values = {k: v for k, v in fields.items()
+                  if k in allowed and v not in ('', None)}
+        rid = base.ensure(TASK, values, None)
         put(link, rid)
     return rid
 
@@ -72,6 +82,175 @@ def _task_url(conf, task_rid):
     return url._replace(query=urlencode(dict(table=conf.get('task_table', conf.get('table', '')),
                                               view=conf.get('view', ''), record=task_rid)),
                         fragment='').geturl()
+
+
+PREVIEW_SIDECAR = '.vf-preview.json'
+PREVIEW_KIND = 'original_preview'
+PREVIEW_FLAGS = ('original_preview', 'source_preview', 'preview_original',
+                 'preview_source', '原稿预览', '预览原稿')
+
+
+class PreviewError(RuntimeError):
+    def __init__(self, code, message, status='原稿预览待重试'):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.status = status
+
+
+def _preview_enabled(cfg):
+    return any(bool(cfg.get(k)) for k in PREVIEW_FLAGS if k in cfg)
+
+
+def _safe_job_name(job_id):
+    safe = re.sub(r'[^A-Za-z0-9_\-]+', '_', str(job_id))[:60].strip('._')
+    return safe or 'job'
+
+
+def _preview_manifest(root):
+    rows = [r for r in draft.file_manifest(root) if r['path'] != PREVIEW_SIDECAR]
+    return dict(files=rows, sha256=draft.manifest_digest(rows))
+
+
+def _rewrite_preview_identity(stage, target_name, target_path):
+    meta_path = stage / draft.META_INFO
+    if not meta_path.is_file():
+        raise PreviewError('PREVIEW_IDENTITY_FAILED', '原稿缺少 draft_meta_info.json，无法重建预览身份')
+    try:
+        meta = read(meta_path)
+    except ValueError as exc:
+        raise PreviewError('PREVIEW_IDENTITY_FAILED', 'draft_meta_info.json 无法解析') from exc
+    if not isinstance(meta, dict):
+        raise PreviewError('PREVIEW_IDENTITY_FAILED', 'draft_meta_info.json 结构无效')
+    draft_id = uuid.uuid4().hex
+    meta['draft_id'] = draft_id
+    meta['draft_name'] = target_name
+    meta['draft_fold_path'] = str(target_path)
+    if 'draft_root_path' in meta:
+        meta['draft_root_path'] = str(target_path)
+    put(meta_path, meta)
+    doc_path = stage / draft.DRAFT
+    try:
+        doc = read(doc_path)
+    except ValueError as exc:
+        raise PreviewError('PREVIEW_CONTENT_INVALID', 'draft_content.json 无法解析') from exc
+    if isinstance(doc, dict):
+        changed = False
+        for key in ('id', 'draft_id'):
+            if key in doc and isinstance(doc.get(key), str):
+                doc[key] = draft_id
+                changed = True
+        if 'draft_name' in doc:
+            doc['draft_name'] = target_name
+            changed = True
+        if changed:
+            put(doc_path, doc)
+    return draft_id
+
+
+def _ensure_original_preview(arc, job, source_info, cfg):
+    """Copy the frozen original into drafts as an editable preview (idempotent)."""
+    drafts = cfg.get('drafts')
+    if not drafts or not str(drafts).strip():
+        raise PreviewError('PREVIEW_DRAFTS_NOT_CONFIGURED', '未配置剪映草稿根目录，无法落盘原稿预览',
+                           '待配置草稿目录')
+    root_path = Path(str(drafts))
+    if not root_path.is_absolute():
+        raise PreviewError('PREVIEW_DRAFTS_PATH_INVALID', '剪映草稿根目录必须是绝对路径: ' + str(drafts),
+                           '待配置草稿目录')
+    try:
+        root = root_path.resolve()
+    except OSError as exc:
+        raise PreviewError('PREVIEW_DRAFTS_PATH_INVALID', '剪映草稿根目录无效: ' + str(exc),
+                           '待配置草稿目录') from exc
+    if not root.is_dir():
+        raise PreviewError('PREVIEW_DRAFTS_MISSING', '剪映草稿根目录不存在: ' + str(drafts),
+                           '待配置草稿目录')
+    raw_source = source_info.get('root_path')
+    if not raw_source or not source_info.get('source_id') or not source_info.get('manifest_sha256'):
+        raise PreviewError('PREVIEW_SOURCE_INVALID', '原稿登记信息不完整，禁止生成预览',
+                           '原稿待核对')
+    source_root = Path(raw_source).resolve()
+    if source_root.is_relative_to(root):
+        raise PreviewError('PREVIEW_PATH_INVALID', '剪映草稿目录不能包含冻结原稿目录',
+                           '待配置草稿目录')
+    if not source_root.is_dir() or not (source_root / draft.DRAFT).is_file():
+        raise PreviewError('PREVIEW_SOURCE_MISSING', '冻结原稿目录或草稿文件缺失', '原稿待核对')
+    before = draft.project_manifest(source_root)
+    if before['sha256'] != source_info['manifest_sha256']:
+        raise PreviewError('PREVIEW_SOURCE_CHANGED', '冻结原稿摘要已变化，禁止生成预览', '原稿待核对')
+    job_id = str(source_info.get('job_id') or job.name)
+    rev = source_info.get('rev')
+    try:
+        label = 'rev%d' % int(rev)
+    except (TypeError, ValueError):
+        label = re.sub(r'[^A-Za-z0-9_\-]+', '_', str(rev or before['sha256'][:8]))[:16]
+    name = 'VF_%s_原稿_%s' % (_safe_job_name(job_id), label)
+    if Path(name).name != name or name in ('.', '..') or any(c in name for c in '/\\'):
+        raise PreviewError('PREVIEW_NAME_INVALID', '原稿预览工程名无效')
+    target = root / name
+    target_res = target.resolve(strict=False)
+    if target_res.parent != root or target_res == source_root or \
+            target_res.is_relative_to(source_root) or source_root.is_relative_to(target_res):
+        raise PreviewError('PREVIEW_PATH_INVALID', '原稿预览目标路径越出剪映草稿目录或与冻结原稿重叠')
+    if target.exists():
+        try:
+            side = read(target / PREVIEW_SIDECAR)
+        except (ValueError, OSError):
+            side = None
+        if (isinstance(side, dict) and side.get('kind') == PREVIEW_KIND and
+                side.get('source_id') == source_info['source_id'] and
+                side.get('source_manifest_sha256') == source_info['manifest_sha256'] and
+                (target / draft.DRAFT).is_file()):
+            info = dict(side)
+            info.update(target=str(target), reused=True)
+            return info
+        raise PreviewError('PREVIEW_PATH_CONFLICT',
+                           '已有同名目录但不是本任务原稿预览，未覆盖: ' + str(target))
+    stage = root / ('.vf-preview-' + uuid.uuid4().hex + '.partial')
+    try:
+        shutil.copytree(source_root, stage, symlinks=False)
+        sidecar = stage / draft.SIDECAR
+        if sidecar.exists():
+            sidecar.unlink()
+        draft_id = _rewrite_preview_identity(stage, name, target)
+        try:
+            source_doc = read(source_root / draft.DRAFT)
+            preview_doc = read(stage / draft.DRAFT)
+        except ValueError as exc:
+            raise PreviewError('PREVIEW_CONTENT_INVALID', '原稿预览 draft_content.json 无法解析') from exc
+        identity_keys = ('id', 'draft_id', 'draft_name')
+        src_cmp = {k: v for k, v in source_doc.items() if k not in identity_keys} \
+            if isinstance(source_doc, dict) else source_doc
+        prev_cmp = {k: v for k, v in preview_doc.items() if k not in identity_keys} \
+            if isinstance(preview_doc, dict) else preview_doc
+        if prev_cmp != src_cmp:
+            raise PreviewError('PREVIEW_CONTENT_CHANGED', '原稿预览正文与冻结原稿不一致')
+        manifest = _preview_manifest(stage)
+        put(stage / draft.META, manifest)
+        meta = dict(kind=PREVIEW_KIND, job_id=job_id, source_id=source_info['source_id'],
+                    source_root=str(source_root),
+                    source_manifest_sha256=source_info['manifest_sha256'],
+                    preview_manifest_sha256=manifest['sha256'],
+                    draft_id=draft_id, draft_name=name, target_path=str(target),
+                    created_at=time.time(), editable=True,
+                    note='可编辑原文预览；审批前不生成换字副本')
+        put(stage / PREVIEW_SIDECAR, meta)
+        if draft.project_manifest(source_root)['sha256'] != before['sha256']:
+            raise PreviewError('PREVIEW_SOURCE_CHANGED', '复制期间冻结原稿发生变化，已停止', '原稿待核对')
+        if target.exists():
+            raise PreviewError('PREVIEW_PATH_CONFLICT', '原稿预览目标已存在，未覆盖: ' + str(target))
+        os.replace(stage, target)
+        info = dict(meta)
+        info.update(target=str(target), reused=False)
+        return info
+    except PreviewError:
+        raise
+    except Exception as exc:
+        raise PreviewError('PREVIEW_WRITE_FAILED', '写入原稿预览失败: ' + str(exc)[:200]) from exc
+    finally:
+        if stage.exists():
+            shutil.rmtree(stage, ignore_errors=True)
 
 
 def _wait_for_ai(base, rid, job, row, st, req, snapshot_fields):
@@ -156,6 +335,31 @@ def _notify_pending(base, conf, job, record_id, st, snap, title):
     return warning
 
 
+def _resume_bound_task(base, job):
+    """Find the existing task row bound to this job; never create or rebuild it."""
+    if not base.ids:
+        base.init()
+    link = job / ('同步_' + short(base.b + base.ids[TASK]) + '.json')
+    rid = read(link)
+    try:
+        if rid:
+            row = base.get(rid)
+            if col(row, '任务编号') != job.name:
+                return None, {}, '原绑定任务行任务编号不匹配，拒绝回写或重建'
+        else:
+            matches = [r for r in base.pages(base.path(TASK)) if col(r, '任务编号') == job.name]
+            if len(matches) != 1:
+                return None, {}, ('找不到唯一绑定的飞书任务行（匹配 ' + str(len(matches))
+                                  + ' 条），拒绝重建或覆盖')
+            row = matches[0]
+            rid = row['record_id']
+            put(link, rid)
+        put(job / '看板缓存.json', row)
+        return rid, row, ''
+    except Exception as exc:
+        return None, {}, '确认原绑定任务行失败: ' + str(exc)[:140]
+
+
 def process(arc, job, base=None, *, jy=None, transport=None, measure_fn=None, make=None, cfg=None,
             api_key=None):
     cfg = cfg or arc.cfg
@@ -163,20 +367,20 @@ def process(arc, job, base=None, *, jy=None, transport=None, measure_fn=None, ma
     st = read(statepath, {})
     conf = cfg.get('copy_review')
     review = bool(conf)
-    if review and not base:
-        return '看板待连接', '无法实时确认文案审核，已暂停制作。'
     rid = None
     row = {}
     cloud_error = ''
 
     def finish(status, problem='', **extra):
+        if st.get('原稿位置') and '原稿位置' not in extra:
+            extra['原稿位置'] = st['原稿位置']
         st['status'] = status
         st['error'] = problem
         st.update(extra)
         put(statepath, st)
         if rid:
             changes = {'进度': status, '问题': problem}
-            for key in ('草稿位置', '输出文案', '核查提示', '快照记录', '母版编号', '写作轮次', '问题诊断'):
+            for key in ('草稿位置', '原稿位置', '输出文案', '核查提示', '快照记录', '母版编号', '写作轮次', '问题诊断'):
                 if key in extra and isinstance(extra[key], (str, int)):
                     changes[key] = extra[key]
             if any(col(row, k) != v for k, v in changes.items()):
@@ -194,6 +398,10 @@ def process(arc, job, base=None, *, jy=None, transport=None, measure_fn=None, ma
         if jy_resume['status'] == _jv.INCOMPATIBLE:
             return finish('剪映不兼容', 'JIANYING_INCOMPATIBLE: ' + jy_resume.get('reason', ''),
                           **{k: st[k] for k in ('草稿位置', '输出文案', '核查提示', '快照记录', '母版编号', '写作轮次') if k in st})
+        rid, row, bound_error = _resume_bound_task(base, job)
+        if bound_error:
+            rid = None
+            return finish('通知待重试', bound_error)
         try:
             sent = delivery.send_pending_notifications(arc, base, conf)
         except Exception as exc:
@@ -264,6 +472,22 @@ def process(arc, job, base=None, *, jy=None, transport=None, measure_fn=None, ma
     if changed_input:
         put(input_path, fields)
 
+    # 1b) Persist an editable original preview before master decision and
+    # before any Feishu connection, so network outages cannot block intake.
+    if _preview_enabled(cfg):
+        try:
+            preview = _ensure_original_preview(arc, job, source_info, cfg)
+        except PreviewError as exc:
+            logging.warning('%s 原稿预览失败 %s %s', job.name, exc.code, exc.message)
+            return finish(exc.status, (exc.code + ': ' + exc.message)[:300], 草稿位置='')
+        st['原稿位置'] = preview['target']
+        put(job / '原稿预览.json', preview)
+        put(statepath, st)
+
+    if review and not base:
+        note = ('；本地原稿预览已保存: ' + st['原稿位置']) if st.get('原稿位置') else ''
+        return finish('看板待连接', '无法实时确认文案审核，已暂停制作' + note + '。')
+
     # 2) Feishu task row connection.
     if base:
         try:
@@ -277,6 +501,8 @@ def process(arc, job, base=None, *, jy=None, transport=None, measure_fn=None, ma
             rid = None
             row = read(job / '看板缓存.json', row)
             if review or cfg.get('provider') == '飞书字段':
+                if st.get('原稿位置'):
+                    cloud_error += '；本地原稿预览已保存: ' + st['原稿位置']
                 return finish('看板待连接', cloud_error)
     else:
         rid = None
@@ -373,6 +599,8 @@ def process(arc, job, base=None, *, jy=None, transport=None, measure_fn=None, ma
             '文字位清单': json.dumps(model_request, ensure_ascii=False),
             '母版编号': master_field,
         }
+        if st.get('原稿位置'):
+            slot_values['原稿位置'] = st['原稿位置']
         changes = {k: v for k, v in slot_values.items() if col(row, k) != str(v)}
         if changes:
             try:
@@ -624,14 +852,23 @@ def produce(c, stop):
                 return
             try:
                 job = prepare(arc, uid, rel)
+                base_error = ''
                 if c.get('cloud') and base is None:
-                    base = Base(c)
+                    try:
+                        base = Base(c)
+                    except Exception as exc:
+                        # Feishu/CLI outage must not block local source intake
+                        # and editable original preview persistence.
+                        base_error = '飞书连接不可用: ' + str(exc)[:160]
+                        logging.warning('%s %s', uid, base_error)
                 st, msg = process(arc, job, base)
+                if base_error and st == '看板待连接':
+                    msg = (msg + ' ' + base_error).strip()
                 delay = {'已完成': 3600, '待人工审查': 90, '待补文案': 45, '待改稿': 45,
                          '看板待连接': 90, '待转换': 90, '待决定母版': 30, '待审核': 15,
                          '排版待调整': 60, '待排版测量': 90, '通知待重试': 45,
                          '待配置草稿目录': 120, '母版待处理': 60, '重读最新版本': 1,
-                         '交付待重试': 60, '交付已隔离': 300,
+                         '原稿预览待重试': 60, '交付待重试': 60, '交付已隔离': 300,
                          '剪映不兼容': 300}.get(st, 18)
             except Exception as e:
                 st = '异常待重试'

@@ -29,7 +29,7 @@ def settings():
     cfg=read(CONFIG,dict(root=str(base),inbox=str(base/'00_待归档'),drafts='',app='',base='',cloud=False,preview=False,settle=12,
                          conversion=dict(mode='自动',package_dir='',scene_path='',media_root='',
                                          submit_url='',status_url='',package_url=''),
-                         auto_save_master=False))
+                         auto_save_master=False,original_preview=True))
     review=read(PROFILE/'copy-review.json',{})
     if review and cfg.get('base')==review['base'] and cfg.get('cloud'):
         cfg['copy_review']=review
@@ -39,6 +39,9 @@ def settings():
     if (isinstance(watch,dict) and watch.get('scope') in ('jobs','all')
             and isinstance(watch.get('path'),str) and Path(watch['path']).is_absolute()):
         cfg['watch_downloads']=watch
+    # Production enables the editable original preview before master decision.
+    # Legacy offline tests build cfg dictionaries directly and keep it disabled.
+    cfg.setdefault('original_preview',True)
     return cfg
 def secret(s='',decode=False):
     if not decode and not s: return ''
@@ -102,7 +105,8 @@ class Archive:
         self.db=sqlite3.connect(self.root/'任务V2.sqlite3',timeout=20)
         self.db.executescript("""CREATE TABLE IF NOT EXISTS seen(path TEXT PRIMARY KEY,sig TEXT);
         CREATE TABLE IF NOT EXISTS assets(hash TEXT PRIMARY KEY,id TEXT UNIQUE,rel TEXT,state TEXT,error TEXT,retry REAL);
-        CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,detail TEXT);""")
+        CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,detail TEXT);
+        CREATE TABLE IF NOT EXISTS watch_baseline(path TEXT PRIMARY KEY,value TEXT);""")
         state_db.init(self.db)
         self.pending={}
         self.downloads=None
@@ -111,12 +115,32 @@ class Archive:
             extra=Path(watch['path']).resolve()
             if extra!=self.inbox and not extra.is_relative_to(self.root) and not self.root.is_relative_to(extra):
                 self.downloads=extra
+        self._baseline_downloads()
         for p in self.refs.glob('????-??-??/V*/record.json'):
             try:
                 v=read(p);vid=v['id']
                 if not re.fullmatch('V[0-9]{8}-[0-9a-f]{10}',vid) or p.parent.name!=vid:continue
                 with self.db:self.db.execute('INSERT OR IGNORE INTO assets VALUES(?,?,?,?,?,?)',(v['hash'],vid,str(p.parent.relative_to(self.root)),'已归档' if v.get('worker_v2') else '历史素材','',0))
             except Exception:logging.exception('跳过无效旧索引 %s',p)
+    def _baseline_downloads(self):
+        folder=self.downloads
+        if folder is None:return
+        key=str(folder)
+        try:
+            if self.db.execute('select 1 from watch_baseline where path=?',(key,)).fetchone():return
+            with self.db:
+                if folder.is_dir():
+                    for p in folder.iterdir():
+                        try:
+                            if p.name.startswith(('.','~')) or p.suffix.lower() not in VIDEO_EXTS or p.is_symlink() or not p.is_file():continue
+                            self.db.execute('insert or replace into seen values(?,?)',(str(p),statkey(p)))
+                        except OSError:continue
+                    self.db.execute('insert or replace into watch_baseline values(?,?)',(key,'done'))
+                else:
+                    # Folder not available at first watch: do not treat files as
+                    # history later when it appears (keeps legacy restart flow).
+                    self.db.execute('insert or replace into watch_baseline values(?,?)',(key,'missing'))
+        except Exception:logging.exception('初始化下载监听基线失败 %s',folder)
     def scan(self):
         for folder in (self.inbox,self.downloads):
             if folder is None:continue

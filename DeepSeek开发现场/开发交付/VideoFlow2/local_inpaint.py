@@ -113,11 +113,19 @@ def _interp_box(track_points, t_sec, fallback):
 def _frame_boxes(cues, tracking, t_sec, t_us, pad):
     boxes = []
     for cue in cues:
-        if not (cue['t0_us'] <= t_us < cue['t1_us']):
-            continue
         tr = tracking.get(cue['slot_id']) if tracking else None
-        if tr and tr.get('points'):
-            b = _interp_box(tr['points'], t_sec, cue['bbox_px'])
+        pts = [p for p in ((tr or {}).get('points') or []) if p.get('valid', True)]
+        active = cue['t0_us'] <= t_us < cue['t1_us']
+        if not active and pts:
+            # Tracking can outlive a cue slightly (cue end rounding); valid
+            # tracked points still describe visible text on those frames.
+            t_min = min(float(p['t']) for p in pts)
+            t_max = max(float(p['t']) for p in pts)
+            active = (t_min - 1e-3) <= t_sec <= (t_max + 1e-3)
+        if not active:
+            continue
+        if pts:
+            b = _interp_box(pts, t_sec, cue['bbox_px'])
         else:
             b = list(cue['bbox_px'])
         x, y, w, h = b
@@ -213,6 +221,221 @@ def _write_mask_json(assets_dir, info):
     return path
 
 
+def _expand_repair_box(box, width, height, pad):
+    """Grow a tracked text box [x, y, w, h] so motion lag and glyph edges stay inside."""
+    x, y, bw, bh = [float(v) for v in box]
+    bw = max(1.0, bw)
+    bh = max(1.0, bh)
+    mx = max(int(pad), int(round(bw * 0.10)), 16)
+    my = max(int(pad), int(round(bh * 0.35)), 16)
+    return (max(0, int(math.floor(x - mx))),
+            max(0, int(math.floor(y - my))),
+            min(width, int(math.ceil(x + bw + mx))),
+            min(height, int(math.ceil(y + bh + my))))
+
+
+def _ring_pixels(frame, x0, y0, x1, y1, ring, np):
+    h, w = frame.shape[:2]
+    ox0, oy0 = max(0, x0 - ring), max(0, y0 - ring)
+    ox1, oy1 = min(w, x1 + ring), min(h, y1 + ring)
+    if ox1 <= ox0 or oy1 <= oy0:
+        return None
+    mask = np.ones((oy1 - oy0, ox1 - ox0), dtype=bool)
+    ix0, iy0 = max(0, x0 - ox0), max(0, y0 - oy0)
+    ix1, iy1 = min(ox1 - ox0, x1 - ox0), min(oy1 - oy0, y1 - oy0)
+    if ix1 > ix0 and iy1 > iy0:
+        mask[iy0:iy1, ix0:ix1] = False
+    return frame[oy0:oy1, ox0:ox1][mask]
+
+
+def _global_solid_bg(frame, np, tol=24):
+    """Return the global color only when almost the whole frame is that color."""
+    h, w = frame.shape[:2]
+    sy = max(1, h // 120)
+    sx = max(1, w // 160)
+    sample = frame[::sy, ::sx].reshape(-1, 3)
+    if sample.shape[0] < 200:
+        sample = frame.reshape(-1, 3)
+    bg = np.median(sample, axis=0).astype(np.int16)
+    dev = np.max(np.abs(sample.astype(np.int16) - bg), axis=1)
+    if float(np.mean(dev <= tol)) >= 0.90:
+        return bg
+    return None
+
+
+def _ring_bg(ring_px, np, target, tol=24, min_frac=0.96):
+    if ring_px is None or ring_px.shape[0] < 40:
+        return None
+    bg = (np.asarray(target, dtype=np.int16) if target is not None
+          else np.median(ring_px, axis=0).astype(np.int16))
+    dev = np.max(np.abs(ring_px.astype(np.int16) - bg), axis=1)
+    if float(np.mean(dev <= tol)) >= min_frac:
+        return bg
+    return None
+
+
+def _repair_uniform_text(frame, box, cv2, np, pad=4):
+    """Replace text pixels on a clearly uniform background with its median color.
+
+    ``box`` is [x, y, w, h].  The box is expanded to cover movement/edges and
+    an outer ring verifies the local background is uniform.  If compression or
+    lingering glyphs contaminate that ring, padding is grown step by step until
+    the ring is reliably uniform; on an absolutely solid frame the global color
+    also confirms the background instead of trusting a contaminated ring.  Only
+    pixels differing from that background (plus a small dilated edge band) are
+    painted, never the whole rectangle.  Complex backgrounds return False so the
+    caller can fall back to geometric inpainting instead of flat smearing.
+    """
+    h, w = frame.shape[:2]
+    x0, y0, x1, y1 = _expand_repair_box(box, w, h, pad)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return False
+    ring = 8
+    tol = 24
+    global_bg = _global_solid_bg(frame, np, tol)
+    bg = None
+    for _ in range(8):
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            break
+        ring_px = _ring_pixels(frame, x0, y0, x1, y1, ring, np)
+        bg = _ring_bg(ring_px, np, global_bg, tol)
+        if bg is not None:
+            break
+        step_x = max(8, int(round((x1 - x0) * 0.10)))
+        step_y = max(8, int(round((y1 - y0) * 0.25)))
+        nx0, ny0 = max(0, x0 - step_x), max(0, y0 - step_y)
+        nx1, ny1 = min(w, x1 + step_x), min(h, y1 + step_y)
+        if (nx0, ny0, nx1, ny1) == (x0, y0, x1, y1):
+            break
+        x0, y0, x1, y1 = nx0, ny0, nx1, ny1
+    if bg is None:
+        if global_bg is not None and x0 == 0 and y0 == 0 and x1 == w and y1 == h:
+            bg = global_bg
+        else:
+            return False
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return False
+    region = frame[y0:y1, x0:x1]
+    diff = np.max(np.abs(region.astype(np.int16) - bg), axis=2)
+    text_mask = (diff > 18).astype(np.uint8)
+    if not bool(text_mask.any()):
+        return True
+    kernel = np.ones((3, 3), dtype=np.uint8)
+    grown = cv2.dilate(text_mask, kernel, iterations=3).astype(bool)
+    region[grown] = bg.astype(np.uint8)
+    frame[y0:y1, x0:x1] = region
+    return True
+
+
+def _frame_edge_energy(frame, cv2, np, max_width=240):
+    """Small-frame high-frequency edge fraction used to spot empty frames."""
+    h, w = frame.shape[:2]
+    scale = min(1.0, float(max_width) / max(1, w))
+    sw = max(16, int(round(w * scale)))
+    sh = max(16, int(round(h * scale)))
+    small = cv2.resize(frame, (sw, sh), interpolation=cv2.INTER_AREA)
+    gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    lap = np.abs(cv2.Laplacian(gray, cv2.CV_32F))
+    return float(np.mean(lap > 18.0))
+
+
+def _find_clean_frame_candidates(source, cv2, np, info=None, limit=16):
+    """Find low-detail frames (e.g. a one-frame transition clean plate).
+
+    This is only a candidate list; every donor patch is still checked against
+    the target's surrounding background and text-disappearance evidence.
+    """
+    cap = cv2.VideoCapture(str(source))
+    if not cap.isOpened():
+        return []
+    fps = float(cap.get(cv2.CAP_PROP_FPS) or (info or {}).get('fps') or 30.0)
+    scores = []
+    try:
+        idx = 0
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            scores.append(dict(index=idx, t=round(idx / max(1e-6, fps), 4),
+                               edge=_frame_edge_energy(frame, cv2, np)))
+            idx += 1
+    finally:
+        cap.release()
+    if not scores:
+        return []
+    values = sorted(s['edge'] for s in scores)
+    median = values[len(values) // 2]
+    out = []
+    for i, s in enumerate(scores):
+        left = scores[i - 1]['edge'] if i > 0 else s['edge']
+        right = scores[i + 1]['edge'] if i + 1 < len(scores) else s['edge']
+        isolated = s['edge'] <= left * 0.72 and s['edge'] <= right * 0.72
+        low = s['edge'] <= max(1e-6, median * 0.35)
+        if isolated or low:
+            out.append(dict(s, isolated=bool(isolated)))
+    out.sort(key=lambda z: (not z['isolated'], z['edge']))
+    return out[:max(1, int(limit))]
+
+
+def _repair_from_clean_frame(frame, box, donor, cv2, np, pad=4, tol=26):
+    """Patch a text box from a verified text-free background donor frame.
+
+    Requires the surrounding ring of target and donor to match (stable
+    background, including any colour block), a meaningful but not wholesale
+    pixel change inside the box, and lower edge/text energy in the donor.  Only
+    differing glyph/edge pixels are written, so untouched colour blocks stay
+    byte-identical; complex/moving backgrounds are rejected for fallback.
+    """
+    if donor is None or donor.shape != frame.shape:
+        return False
+    h, w = frame.shape[:2]
+    x0, y0, x1, y1 = _expand_repair_box(box, w, h, pad)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return False
+    ring = 10
+    target_ring = _ring_pixels(frame, x0, y0, x1, y1, ring, np)
+    donor_ring = _ring_pixels(donor, x0, y0, x1, y1, ring, np)
+    if target_ring is None or donor_ring is None or target_ring.shape[0] < 40:
+        return False
+    dev = np.max(np.abs(target_ring.astype(np.int16) - donor_ring.astype(np.int16)), axis=1)
+    if float(np.mean(dev <= tol)) < 0.90:
+        return False
+    region = frame[y0:y1, x0:x1]
+    dregion = donor[y0:y1, x0:x1]
+    diff = np.max(np.abs(region.astype(np.int16) - dregion.astype(np.int16)), axis=2)
+    changed = diff > 16
+    frac = float(changed.mean())
+    if frac < 0.004 or frac > 0.62:
+        return False
+    gt = cv2.cvtColor(region, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    gd = cv2.cvtColor(dregion, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    et = float(np.mean(np.abs(cv2.Laplacian(gt, cv2.CV_32F)) > 18.0))
+    ed = float(np.mean(np.abs(cv2.Laplacian(gd, cv2.CV_32F)) > 18.0))
+    if et <= max(0.002, ed * 1.15):
+        return False
+    # Never erase an existing solid colour block that the donor lacks: a large
+    # filled changed component is a graphic region, not a glyph stroke.
+    num, labels, stats, _ = cv2.connectedComponentsWithStats(
+        changed.astype(np.uint8), connectivity=8)
+    box_area = float(changed.shape[0] * changed.shape[1])
+    for k in range(1, num):
+        comp_area = float(stats[k, cv2.CC_STAT_AREA])
+        cw = max(1, int(stats[k, cv2.CC_STAT_WIDTH]))
+        ch = max(1, int(stats[k, cv2.CC_STAT_HEIGHT]))
+        if (comp_area >= max(40.0, box_area * 0.02)
+                and comp_area / float(cw * ch) >= 0.72):
+            return False
+    kernel = np.ones((3, 3), dtype=np.uint8)
+    grown = cv2.dilate(changed.astype(np.uint8), kernel, iterations=2).astype(bool)
+    paint = grown & (diff > 8)
+    if not bool(paint.any()):
+        return False
+    out = region.copy()
+    out[paint] = dregion[paint]
+    frame[y0:y1, x0:x1] = out
+    return True
+
+
 def _local_inpaint(source, out_video, cues, tracking, info, ffmpeg):
     if int(info.get('rotation') or 0) in (90, 270):
         raise LocalInpaintError('INPAINT_ROTATION_UNSUPPORTED',
@@ -241,9 +464,29 @@ def _local_inpaint(source, out_video, cues, tracking, info, ffmpeg):
            '-movflags', '+faststart', str(out_video)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                             stderr=subprocess.PIPE)
+    clean_candidates = _find_clean_frame_candidates(source, cv2, np, info)
+    donor_cap = cv2.VideoCapture(str(source)) if clean_candidates else None
+    donor_cache = {}
+    donor_frames_used = set()
+    clean_frame_repairs = 0
+    clean_frame_rejected = 0
     frames_log = []
     masked_frames = 0
+    uniform_repairs = 0
     total = 0
+
+    def _donor_frame(fi):
+        if fi in donor_cache:
+            return donor_cache[fi]
+        if donor_cap is None or not donor_cap.isOpened():
+            return None
+        donor_cap.set(cv2.CAP_PROP_POS_FRAMES, int(fi))
+        ok, img = donor_cap.read()
+        if not ok or img is None:
+            return None
+        donor_cache[fi] = img
+        return img
+
     try:
         idx = 0
         while True:
@@ -256,15 +499,36 @@ def _local_inpaint(source, out_video, cues, tracking, info, ffmpeg):
             if boxes:
                 mask = np.zeros((height, width), dtype=np.uint8)
                 use = []
+                need_inpaint = False
                 for x0, y0, x1, y1 in boxes:
                     x0, y0 = max(0, x0), max(0, y0)
                     x1, y1 = min(width, x1), min(height, y1)
                     if x1 <= x0 or y1 <= y0:
                         continue
-                    mask[y0:y1, x0:x1] = 255
+                    box = [x0, y0, x1 - x0, y1 - y0]
+                    repaired = False
+                    for cand in clean_candidates:
+                        if cand['index'] == idx:
+                            continue
+                        donor = _donor_frame(cand['index'])
+                        if donor is None:
+                            continue
+                        if _repair_from_clean_frame(frame, box, donor, cv2, np, pad):
+                            clean_frame_repairs += 1
+                            donor_frames_used.add(cand['index'])
+                            repaired = True
+                            break
+                        clean_frame_rejected += 1
+                    if not repaired and _repair_uniform_text(frame, box, cv2, np, pad):
+                        uniform_repairs += 1
+                        repaired = True
+                    if not repaired:
+                        mask[y0:y1, x0:x1] = 255
+                        need_inpaint = True
                     use.append([x0, y0, x1, y1])
                 if use:
-                    frame = cv2.inpaint(frame, mask, 3, cv2.INPAINT_TELEA)
+                    if need_inpaint:
+                        frame = cv2.inpaint(frame, mask, 3, cv2.INPAINT_TELEA)
                     masked_frames += 1
                     frames_log.append(dict(frame=idx, t_us=t_us, boxes=use))
             if proc.stdin is not None:
@@ -281,6 +545,8 @@ def _local_inpaint(source, out_video, cues, tracking, info, ffmpeg):
         raise
     finally:
         cap.release()
+        if donor_cap is not None:
+            donor_cap.release()
         if proc.stdin is not None:
             try:
                 proc.stdin.close()
@@ -291,7 +557,18 @@ def _local_inpaint(source, out_video, cues, tracking, info, ffmpeg):
     if rc != 0 or not out_video.is_file() or out_video.stat().st_size == 0:
         raise LocalInpaintError('INPAINT_ENCODE_FAILED', '本地补底编码失败: '
                                 + stderr.decode('utf-8', 'replace')[-300:])
+    clean_frame = dict(candidates=len(clean_candidates), repairs=clean_frame_repairs,
+                       rejected=clean_frame_rejected,
+                       donor_frames=sorted(donor_frames_used),
+                       reliable=bool(clean_frame_repairs > 0))
+    if not clean_candidates:
+        clean_frame['note'] = '未检测到可用的低细节空帧，沿用现有局部修补路径'
+    elif not clean_frame_repairs:
+        clean_frame['note'] = '空帧背景/文字消失证据不足或背景不一致，未替换背景并回退现有局部修补路径'
+    else:
+        clean_frame['note'] = '经周围背景一致与文字消失证据校验后，使用空帧做局部补底，未改动的色块保持原样'
     return dict(method='local_opencv_telea', frames_total=total, frames_masked=masked_frames,
+                uniform_repairs=uniform_repairs, clean_frame=clean_frame,
                 frame_boxes=frames_log, ab_ranges=_merge_ranges([f['frame'] for f in frames_log]),
                 width=width, height=height, fps=fps)
 
@@ -367,6 +644,12 @@ def run_inpaint(source, out_dir, cues, tracking, info, *, cfg=None, source_hash=
             stats = _local_inpaint(source, raw_video, cues, tracking, info, ffmpeg)
             mask_info['frames'] = stats.pop('frame_boxes', [])
             mask_info['ab_ranges'] = stats.pop('ab_ranges', [])
+            cf = stats.get('clean_frame') or {}
+            mask_info['clean_frame'] = cf
+            if cf.get('repairs'):
+                mask_info['notes'].append('经校验使用低细节空帧做局部补底并保留未改动色块；仍不保证所有纹理/运动背景可逆。')
+            elif chosen == 'local':
+                mask_info['notes'].append('未取得足够可靠的稳定背景与文字消失证据，未用空帧替换背景，沿用现有局部修补路径。')
             mask_info['notes'].append('本地补底为 OpenCV Telea 几何修补（矩形蒙版），不等同于生成式修复；复杂背景/遮挡运动可能残留或涂抹。')
         clean_video = out_dir / 'clean_video.mp4'
         if Path(raw_video).resolve() != clean_video.resolve():
@@ -403,10 +686,12 @@ def run_inpaint(source, out_dir, cues, tracking, info, *, cfg=None, source_hash=
         cues=[dict(slot_id=c['slot_id'], t0_us=c['t0_us'], t1_us=c['t1_us'],
                    bbox_px=list(c['bbox_px'])) for c in cues],
         stats=stats, width=width, height=height,
+        clean_frame=mask_info.get('clean_frame'),
         notes=mask_info['notes'] + ([] if audio.get('path') else ['原片未检测到可用音轨或提取失败：' + '; '.join(audio.get('notes') or [])]))
     mask_path = _write_mask_json(out_dir, mask_info)
     return dict(video_path=str(clean_video), with_audio_path=with_audio,
                 audio_path=audio.get('path'), audio_method=audio.get('method'),
                 audio_lossless=bool(audio.get('lossless')),
                 mask_path=str(mask_path), mask=mask_info,
-                engine=chosen, method=stats.get('method'))
+                engine=chosen, method=stats.get('method'),
+                clean_frame=mask_info.get('clean_frame'))

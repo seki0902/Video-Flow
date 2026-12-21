@@ -50,7 +50,7 @@ def install():
     initial = read(backup)
     old = initial['property']['formula_expression']
     for name, kind in [('文字位清单', 1), ('请求编号', 1), ('母版编号', 1),
-                       ('快照记录', 1), ('问题诊断', 1)]:
+                       ('快照记录', 1), ('问题诊断', 1), ('原稿位置', 1)]:
         _ensure_field(board, table, fields, name, kind)
     fields = {f['field_name']: f for f in board.pages(path + '/fields')}
     expression = desk.formula(table, fields, old)
@@ -81,7 +81,7 @@ def install():
 
     task_view = get_view(table, '文案审核',
         ['任务编号', '快照记录', '进度', '问题', '来源', '参考原文', '改稿要求',
-         '文字位清单', '写作轮次', '母版编号', '草稿位置', '输出文案', '核查提示', '问题诊断'],
+         '文字位清单', '写作轮次', '母版编号', '原稿位置', '草稿位置', '输出文案', '核查提示', '问题诊断'],
         [['进度', '==', x] for x in ['待改稿', '待补文案', '待审核', '待决定母版']])
     edit_view = get_view(board.ids[EDIT], '文案核对', list(('记录键 任务编号 轮次 slot_id run_id 用途 原文 建议稿 人工稿 更新序号 字数建议 换行约束').split()))
     snapshot_view = get_view(board.ids[SNAPSHOT], '审核快照',

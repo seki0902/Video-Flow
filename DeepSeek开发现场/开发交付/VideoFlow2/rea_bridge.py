@@ -16,8 +16,10 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -148,16 +150,45 @@ def analyze_video(video, out_dir, *, python=None, timeout=3600, extra_args=None,
         if key.startswith('REA_VLM') or key == 'GEMINI_API_KEY':
             env.pop(key, None)
     env.setdefault('PYTHONIOENCODING', 'utf-8')
+    # Keep rea-video's optional model/memory cache in a writable temp location
+    # instead of failing when ~/.cache or ~/.rea-video is not writable.
+    rea_home = Path(tempfile.gettempdir()) / 'vf2-rea-video-home'
+    rea_models = Path(tempfile.gettempdir()) / 'vf2-rea-video-models'
+    try:
+        rea_home.mkdir(parents=True, exist_ok=True)
+        rea_models.mkdir(parents=True, exist_ok=True)
+        env.setdefault('REA_VIDEO_HOME', str(rea_home))
+        env.setdefault('REA_VIDEO_MODELS', str(rea_models))
+    except OSError:
+        pass
     # Make the pip-installed ffmpeg discoverable by rea-video's media helpers.
+    # imageio-ffmpeg ships a versioned filename (ffmpeg-win-x86_64-vX.Y.exe);
+    # rea-video calls ``ffmpeg`` by name via PATH, so expose an ``ffmpeg.exe``
+    # alias (hardlink when possible, copy otherwise) instead of only adding
+    # the binary's directory to PATH.
     try:
         import imageio_ffmpeg
         ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
         if ffmpeg_exe:
-            ff_dir = str(Path(ffmpeg_exe).parent)
+            ff_path = Path(ffmpeg_exe)
+            ff_dir = str(ff_path.parent)
             env['PATH'] = ff_dir + os.pathsep + env.get('PATH', '')
             env.setdefault('IMAGEIO_FFMPEG_EXE', ffmpeg_exe)
+            if ff_path.name.lower() != 'ffmpeg.exe':
+                alias_dir = Path(tempfile.gettempdir()) / 'vf2-media-bin'
+                alias_dir.mkdir(parents=True, exist_ok=True)
+                alias = alias_dir / 'ffmpeg.exe'
+                if not alias.exists():
+                    try:
+                        os.link(ff_path, alias)
+                    except OSError:
+                        shutil.copy2(ff_path, alias)
+                env['PATH'] = str(alias_dir) + os.pathsep + env.get('PATH', '')
     except Exception:
         pass
+    ffprobe_override = os.environ.get('VF2_FFPROBE_EXE', '').strip()
+    if ffprobe_override and Path(ffprobe_override).is_file():
+        env['PATH'] = str(Path(ffprobe_override).parent) + os.pathsep + env.get('PATH', '')
     started = time.time()
     if runner is not None:
         result = runner(cmd, video, out_dir)

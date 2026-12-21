@@ -18,7 +18,7 @@ NAMES = {
     SNAPSHOT: '快照键 任务编号 轮次 快照摘要 合成稿 母版编号 状态 审核人 决定时间 问题',
 }
 EXTRA = {
-    TASK: '问题诊断 请求编号 母版编号 文字位清单 快照记录',
+    TASK: '问题诊断 请求编号 母版编号 文字位清单 快照记录 原稿位置',
     EDIT: '字数建议 换行约束',
     SNAPSHOT: '',
 }
@@ -143,11 +143,13 @@ class Base:
         review = self.c.get('copy_review')
         if review and self.b == review.get('base') and self.ids[TASK]:
             want = review.get('task_table', review.get('table'))
-            checks = [self.ids[TASK] == want, self.c.get('app') == review.get('app')]
-            if review.get('edit_table'):
-                checks.append(self.ids[EDIT] == review['edit_table'])
-            if review.get('snapshot_table'):
-                checks.append(self.ids[SNAPSHOT] == review['snapshot_table'])
+            missing = [k for k in ('edit_table', 'snapshot_table') if not review.get(k)]
+            if missing:
+                raise ValueError('文案审核绑定缺少 ' + '、'.join(missing)
+                                 + '（copy-review.json），请重新初始化文案审核表绑定。')
+            checks = [self.ids[TASK] == want, self.c.get('app') == review.get('app'),
+                      self.ids[EDIT] == review['edit_table'],
+                      self.ids[SNAPSHOT] == review['snapshot_table']]
             if not all(checks):
                 raise ValueError('文案审核表或申请人绑定发生变化，已暂停出片。')
 

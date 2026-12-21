@@ -383,7 +383,7 @@ def notify(board, conf, job, rid, gate):
                                  uuid=gate['notice']))
         if not result.get('message_id'):
             raise RuntimeError('飞书未确认')
-    except (OSError, RuntimeError) as e:
+    except Exception as e:
         gate['attempts'] = gate.get('attempts', 0) + 1
         gate['retry'] = time.time() + (45 if gate['attempts'] < 3 else 10 ** 10)
         gate['warning'] = '文案快照已保存，飞书私信提醒未确认。' + str(e)[:80]

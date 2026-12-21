@@ -108,6 +108,26 @@ class DownloadWatch(unittest.TestCase):
             self.addCleanup(arc.db.close)
             self.assertIsNone(arc.downloads)
 
+    def test_first_watch_skips_history_and_picks_only_new_download(self):
+        with temp_root() as root:
+            cfg, downloads = self._env(root)
+            (downloads / '历史招聘视频.mp4').write_bytes(b'old-history')
+            arc = Archive(cfg)
+            self.addCleanup(arc.db.close)
+            arc.scan(); arc.scan()
+            self.assertEqual(len(arc.rows()), 0)
+            (downloads / '新下载留学招聘.mp4').write_bytes(b'new-download')
+            arc.scan(); arc.scan()
+            rows = arc.rows()
+            self.assertEqual(len(rows), 1)
+            meta = read(arc.root / rows[0][1] / 'record.json')
+            self.assertEqual(meta['filename'], '新下载留学招聘.mp4')
+            # A restart still ignores the historical file and keeps the new one.
+            other = Archive(cfg)
+            self.addCleanup(other.db.close)
+            other.scan(); other.scan(); other.scan()
+            self.assertEqual(len(other.rows()), 1)
+
     def test_restart_and_missing_folder(self):
         with temp_root() as root:
             cfg, downloads = self._env(root)

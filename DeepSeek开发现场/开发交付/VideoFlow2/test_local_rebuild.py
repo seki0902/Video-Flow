@@ -112,6 +112,63 @@ class ObservationChecks(unittest.TestCase):
         self.assertTrue(any(g.get('field') == 'analysis.excluded_scene_text' for g in gaps))
         self.assertTrue(any(g.get('field') == 'style.calibration' for g in gaps))
 
+    def test_graphic_card_title_huazi_kept_with_uncertainty_diagnostic(self):
+        raw = sample_breakdown()
+        raw['source'].update({'width': 540, 'height': 960, 'fps': 30.0,
+                              'duration': 3.2})
+        raw['packaging']['counts'] = {'text': {'title': 1, 'huazi': 1,
+                                               'subtitle': 1, 'scene': 1}}
+        raw['packaging']['text_cues'] = [
+            {'id': 'text_001', 'kind': 'title', 't0': 0.0, 't1': 3.2,
+             'text': '图文标题', 'lines': ['图文标题'], 'conf': 0.95,
+             'bbox': [0.1, 0.1, 0.8, 0.15], 'bbox_median': [0.1, 0.1, 0.8, 0.15],
+             'line_h': 0.12, 'n_lines': 1, 'angle': 0.0, 'drift': 0.0,
+             'samples': 6, 'reveal': False, 'part_of_picture': True,
+             'style': {'fill': '#ffffff'}, 'anim_in': None, 'anim_out': None},
+            {'id': 'text_002', 'kind': 'huazi', 't0': 0.4, 't1': 3.2,
+             'text': '花字文案', 'lines': ['花字文案'], 'conf': 0.93,
+             'bbox': [0.1, 0.8, 0.8, 0.1], 'bbox_median': [0.1, 0.8, 0.8, 0.1],
+             'line_h': 0.08, 'n_lines': 1, 'angle': 0.0, 'drift': 0.0,
+             'samples': 6, 'reveal': False, 'part_of_picture': True,
+             'style': {'fill': '#ffee00'}, 'anim_in': None, 'anim_out': None},
+            # Ordinary picture text marked part_of_picture must still be excluded.
+            {'id': 'text_003', 'kind': 'subtitle', 't0': 0.0, 't1': 3.2,
+             'text': '普通画面字', 'lines': ['普通画面字'], 'conf': 0.9,
+             'bbox': [0.1, 0.5, 0.5, 0.08], 'bbox_median': [0.1, 0.5, 0.5, 0.08],
+             'line_h': 0.06, 'n_lines': 1, 'angle': 0.0, 'drift': 0.0,
+             'samples': 3, 'reveal': False, 'part_of_picture': True,
+             'style': {'fill': '#ffffff'}, 'anim_in': None, 'anim_out': None},
+            {'id': 'text_004', 'kind': 'scene', 't0': 0.0, 't1': 3.2,
+             'text': '场景字', 'lines': ['场景字'], 'conf': 0.9,
+             'bbox': [0.1, 0.6, 0.3, 0.08], 'bbox_median': [0.1, 0.6, 0.3, 0.08],
+             'line_h': 0.06, 'n_lines': 1, 'angle': 0.0, 'drift': 0.0,
+             'samples': 3, 'reveal': False,
+             'style': {'fill': '#ffffff'}, 'anim_in': None, 'anim_out': None},
+        ]
+        norm, diag = rea_bridge.validate_breakdown(raw)
+        self.assertTrue(diag['ok'])
+        styles, slots, cues, gaps = local_pipeline.build_scene_from_observations(
+            norm, job_id='job_card', source_hash='hash_card', frame_w=540, frame_h=960,
+            frame_fps=30, frame_fps_den=1, duration_us=3200000)
+        self.assertEqual([s['role'] for s in slots], ['title', 'huazi'])
+        self.assertEqual([s['source_text'] for s in slots], ['图文标题', '花字文案'])
+        self.assertEqual(slots[0]['span_us'], [0, 3200000])
+        self.assertEqual(slots[1]['span_us'], [400000, 3200000])
+        self.assertEqual([c['text'] for c in cues], ['图文标题', '花字文案'])
+        self.assertTrue(all(c['kind'] in ('title', 'huazi') for c in cues))
+        self.assertTrue(all(s['evidence']['part_of_picture'] for s in slots))
+        self.assertTrue(all(s['evidence']['selection_uncertain'] for s in slots))
+        uncertain = [g for g in gaps
+                     if g.get('field') == 'analysis.part_of_picture_uncertainty']
+        self.assertEqual(len(uncertain), 2)
+        self.assertEqual({g['source_id'] for g in uncertain}, {'text_001', 'text_002'})
+        self.assertEqual({g['slot_id'] for g in uncertain}, {'S001', 'S002'})
+        for g in uncertain:
+            self.assertIn('part_of_picture', g['reason'])
+            self.assertIn('不确定', g['reason'])
+        excluded = [g for g in gaps if g.get('field') == 'analysis.excluded_scene_text']
+        self.assertEqual({g['source_id'] for g in excluded}, {'text_003', 'text_004'})
+
     def test_rejects_invalid_normalized_geometry_and_seconds(self):
         raw = sample_breakdown()
         raw['packaging']['text_cues'].append({

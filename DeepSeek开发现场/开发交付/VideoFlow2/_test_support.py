@@ -4,7 +4,9 @@ No video, network, real Jianying folder or real Feishu is used here.
 """
 import contextlib
 import json
+import os
 import shutil
+import tempfile
 import types
 import uuid
 from pathlib import Path
@@ -14,8 +16,12 @@ BASE = Path(__file__).resolve().parent
 
 @contextlib.contextmanager
 def temp_root():
-    parent = BASE / '.test-tmp'
-    parent.mkdir(exist_ok=True)
+    # Keep test scratch data outside the delivered source directory: the
+    # delivery copy may be read-only for child processes, and tests must not
+    # leave runtime artifacts in the code tree.  VF2_TEST_TMP can pin a disk.
+    override = os.environ.get('VF2_TEST_TMP', '').strip()
+    parent = Path(override) if override else Path(tempfile.gettempdir()) / 'vf2-test-tmp'
+    parent.mkdir(parents=True, exist_ok=True)
     root = parent / uuid.uuid4().hex
     root.mkdir()
     try:
@@ -227,7 +233,7 @@ class FakeBoard:
         self.fail_messages = 0
         self.cli = None
         self._n = 0
-        self.fields = {self.TASK: set('任务编号 进度 来源 参考原文 事实依据 改稿要求 写作轮次 分镜图 草稿位置 问题 母版处理 指定母版 输出文案 核查提示 问题诊断 请求编号 母版编号 文字位清单 快照记录'.split()),
+        self.fields = {self.TASK: set('任务编号 进度 来源 参考原文 事实依据 改稿要求 写作轮次 分镜图 草稿位置 问题 母版处理 指定母版 输出文案 核查提示 问题诊断 请求编号 母版编号 文字位清单 快照记录 原稿位置'.split()),
                        self.EDIT: set('记录键 任务编号 轮次 slot_id run_id 用途 原文 建议稿 人工稿 更新序号 字数建议 换行约束'.split()),
                        self.SNAPSHOT: set('快照键 任务编号 轮次 快照摘要 合成稿 母版编号 状态 审核人 决定时间 问题'.split())}
 
