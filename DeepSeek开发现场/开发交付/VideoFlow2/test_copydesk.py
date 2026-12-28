@@ -286,6 +286,9 @@ class ApprovalWorkflow(unittest.TestCase):
         self.assertEqual(desk.notify(board, self.conf, job, 'rec1', gate), '')
         self.assertEqual(len(board.messages), 1)
         self.assertEqual(board.messages[0]['data']['uuid'], 'notice-uuid-1')
+        link = json.loads(board.messages[0]['data']['content'])['text']
+        self.assertIn('table=tblSnap', link)
+        self.assertIn('view=vewSnap', link)
 
 
 if __name__ == '__main__':

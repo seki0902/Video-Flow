@@ -109,7 +109,10 @@ class Workflow(unittest.TestCase):
     def test_shortcut_result_and_manual_override(self):
         self.job()
         original=self.row.pop('DS文案')
-        self.row['改稿结果']=[{'type':'text','text':original[:30]},{'type':'text','text':original[30:]}]
+        self.row['改稿结果']=original
+        self.row['DS文案.输出结果']=original
+        self.assertEqual(self.runjob()[0],'待改稿')
+        self.row['DS文案']=[{'type':'text','text':original[:30]},{'type':'text','text':original[30:]}]
         self.assertEqual(self.runjob()[0],'待人工审查')
         self.assertEqual(self.row['使用模板'],'list')
         self.row['改稿要求']='改写一版'
@@ -140,7 +143,7 @@ class Workflow(unittest.TestCase):
             self.assertEqual(self.runjob()[0],'待改稿')
         with patch('worker.time.time',return_value=start+250):
             self.assertEqual(self.runjob()[0],'待补文案')
-            self.row['改稿结果']=Path('samples/list.json').read_text(encoding='utf8')
+            self.row['DS文案']=Path('samples/list.json').read_text(encoding='utf8')
             self.assertEqual(self.runjob()[0],'待人工审查')
         self.b.cli.trigger_row.assert_called_once_with(self.b.b,'mock','fldDS',j.name)
         self.assertEqual(len(self.builds),1)
@@ -157,7 +160,7 @@ class Workflow(unittest.TestCase):
     def test_trigger_answer_arrived(self):
         self.shortcut_job()
         def late():
-            self.row['改稿结果']=Path('samples/list.json').read_text(encoding='utf8')
+            self.row['DS文案']=Path('samples/list.json').read_text(encoding='utf8')
             return 'fldDS'
         self.b.trigger_field.side_effect=late
         with patch('worker.time.time',return_value=time.time()+150):

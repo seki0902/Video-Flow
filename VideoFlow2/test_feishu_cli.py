@@ -61,15 +61,43 @@ class BoundBot(unittest.TestCase):
         base.ids[TASK]='tblTask'
         binding=dict(base_token='TestBase',task_table='tblTask',row_trigger_app='cli_test',
                      ds_id='fldDS',ds_child_id='fldResult')
-        schema=[dict(field_name='DS文案',field_id='fldDS'),
-                dict(field_name='DS文案.输出结果',field_id='fldResult',is_extend=True),
-                dict(field_name='改稿结果',property=dict(formula_expression='$field[fldResult]'))]
+        # Live schema reported the bound DS文案 field as type 25 first, then 1 (Text).
+        schema=[dict(field_name='DS文案',field_id='fldDS',type=25),
+                dict(field_name='DS文案.输出结果',field_id='fldResult',type=25,is_extend=True),
+                dict(field_name='改稿结果',type=1,is_extend=True,property=dict(formula_expression='$field[fldResult]'))]
+        ds=schema[0]
         with patch('feishu.read',return_value=binding),patch.object(base,'pages',return_value=schema):
             self.assertEqual(base.trigger_field(),'fldDS')
-            schema[1]['field_id']='fldOther'
+            ds['type']=1
+            self.assertEqual(base.trigger_field(),'fldDS')
+            for other in (2,20,26,101,'1',None):
+                ds['type']=other
+                with self.assertRaises(ValueError):base.trigger_field()
+            ds['type']=25;ds['is_extend']=True
             with self.assertRaises(ValueError):base.trigger_field()
+            ds['type']=1
+            with self.assertRaises(ValueError):base.trigger_field()
+            ds.pop('is_extend')
+            self.assertEqual(base.trigger_field(),'fldDS')
+            ds['field_id']='fldOther'
+            with self.assertRaises(ValueError):base.trigger_field()
+            schema[1]['field_id']='fldOther2'
+            with self.assertRaises(ValueError):base.trigger_field()
+            ds['field_id']='fldDS'
+            self.assertEqual(base.trigger_field(),'fldDS')
             binding['base_token']='Other'
             self.assertIsNone(base.trigger_field())
+
+    def test_only_ds_copy_is_used(self):
+        from feishu import ai_copy
+        answer=json.dumps({'slots':[{'id':'T01','runs':[{'id':'r1','text':'DS标题'}]}]},ensure_ascii=False)
+        legacy={'改稿结果':'改稿结果列里的旧文案','人工文案':'人工文案列里的旧文案',
+                '输出文案':'输出文案列里的旧文案','改稿输入':'改稿输入列里的旧文案'}
+        self.assertEqual(ai_copy(dict(fields=dict(legacy,DS文案=answer))),answer)
+        # Legacy columns keep their values but the DS文案 column is the only source.
+        self.assertEqual(ai_copy(dict(fields=dict(legacy,DS文案=''))),'')
+        self.assertEqual(ai_copy(dict(fields=dict(legacy,DS文案=[dict(type='text',text='  ')]))),'')
+        self.assertEqual(ai_copy(dict(fields=dict(legacy))),'')
 
     def test_error_redaction(self):
         self.run_cli.side_effect = [self.result(self.who), self.result(

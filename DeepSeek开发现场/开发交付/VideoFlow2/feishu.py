@@ -51,7 +51,8 @@ def col_raw(rec, k):
 
 
 def ai_copy(rec):
-    return col(rec, 'DS文案.输出结果') or col(rec, 'DS文案') or col(rec, '改稿结果')
+    """Production AI copy comes only from the DS文案 field; empty means no answer yet."""
+    return col(rec, 'DS文案')
 
 
 def row_binding(cfg, table):
@@ -228,11 +229,13 @@ class Base:
         if not info:
             return None
         fields = {f['field_name']: f for f in self.pages(self.tables + '/' + table + '/fields')}
-        answer = fields.get('DS文案.输出结果', {})
-        projection = fields.get('改稿结果', {}).get('property') or {}
-        if (not info.get('ds_child_id') or not info.get('ds_id') or
-            fields.get('DS文案', {}).get('field_id') != info.get('ds_id') or
-            not answer.get('is_extend') or answer.get('field_id') != info.get('ds_child_id') or
-            info['ds_child_id'] not in projection.get('formula_expression', '')):
-            raise ValueError('飞书捷径或输出字段有变化，请检查「DS文案.输出结果」和「改稿结果」。')
+        field = fields.get('DS文案', {})
+        # Live schema may report the bound AI field as 25 (AI) or 1 (Text); both
+        # are valid as long as the field_id matches and it is not an extension
+        # column such as "DS文案.输出结果".
+        if (not info.get('ds_id') or
+            field.get('field_id') != info.get('ds_id') or
+            field.get('type') not in (1, 25) or
+            field.get('is_extend')):
+            raise ValueError('DS文案 字段有变化，请检查该字段是否仍为绑定的 AI 字段。')
         return info['ds_id']

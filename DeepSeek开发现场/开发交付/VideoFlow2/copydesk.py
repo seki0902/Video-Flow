@@ -371,7 +371,9 @@ def notify(board, conf, job, rid, gate):
             or url.scheme != 'https' or not re.fullmatch(r'[\w-]+\.feishu\.cn', url.netloc)
             or url.path != '/base/' + str(conf.get('base'))):
         raise ValueError('审核提醒绑定不匹配，未发送。')
-    link = url._replace(query=urlencode(dict(table=table, view=conf.get('view', ''), record=rid)),
+    link = url._replace(query=urlencode(dict(table=table,
+                                               view=conf.get('snapshot_view') or conf.get('view', ''),
+                                               record=rid)),
                         fragment='').geturl()
     headline = str(gate.get('headline', '')).splitlines()
     message = ('有一篇文案等你审核\n' + (headline[0][:45] + '\n' if headline else '')
