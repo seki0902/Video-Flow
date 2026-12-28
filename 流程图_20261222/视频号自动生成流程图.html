@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>视频号图文视频自动生成流程</title>
+<style>
+  :root {
+    --bg: #F7F4EC;
+    --ink: #0C1B2C;
+    --muted: #5E6877;
+    --soft: #7D8795;
+    --border: #E4DCCF;
+    --card: #FFFEFB;
+    --blue: #2355D6;
+    --blue-soft: #EBF1FD;
+    --orange: #D9542B;
+    --orange-soft: #FDEFE7;
+    --green: #1A8A6E;
+    --green-soft: #E8F5EF;
+    --purple: #6347B8;
+    --purple-soft: #F0EBFC;
+    --navy: #0C1B2D;
+    --navy-soft: #E8EDF2;
+    --line: #BFC7D3;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+  }
+
+  body {
+    width: 2400px;
+    height: 1600px;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    position: relative;
+    width: 2400px;
+    height: 1600px;
+    padding: 42px 80px 36px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 94% -6%, rgba(35,85,214,0.07) 0, rgba(35,85,214,0) 28%),
+      radial-gradient(circle at -3% 102%, rgba(217,84,43,0.06) 0, rgba(217,84,43,0) 28%),
+      var(--bg);
+  }
+
+  header {
+    position: relative;
+    height: 168px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 26px;
+    color: var(--orange);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 58px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 5px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 61px;
+    line-height: 1.22;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+  }
+
+  h1 .accent { color: var(--orange); }
+
+  .subtitle {
+    margin: 9px 0 0;
+    color: #465265;
+    font-size: 25px;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 18px;
+  }
+
+  .meta-pills {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 17px;
+    border: 1px solid #D6CEC1;
+    border-radius: 999px;
+    background: rgba(255,254,251,0.72);
+    color: #3E4A5A;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .meta-pill.primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .header-meta p {
+    margin: 15px 2px 0 0;
+    color: var(--soft);
+    font-size: 18px;
+    letter-spacing: 0.3px;
+  }
+
+  .shared {
+    margin-top: 14px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 32px;
+    margin-bottom: 10px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.4px;
+  }
+
+  .section-label .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 5px var(--blue-soft);
+  }
+
+  .section-note {
+    color: var(--muted);
+    font-size: 20px;
+  }
+
+  .shared-row {
+    display: grid;
+    grid-template-columns: 660px 130px 660px 130px 660px;
+    align-items: stretch;
+    height: 170px;
+  }
+
+  .h-arrow {
+    position: relative;
+    height: 170px;
+  }
+
+  .h-arrow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 28px;
+    right: 30px;
+    height: 2px;
+    margin-top: -1px;
+    background: #B8C0CB;
+  }
+
+  .h-arrow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 0;
+    height: 0;
+    margin-top: -7px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 12px solid #B8C0CB;
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 8px 22px rgba(12, 27, 44, 0.045);
+  }
+
+  .shared-step {
+    padding: 17px 22px 16px;
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 34px;
+  }
+
+  .idx {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+    border-radius: 11px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  .step-title {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.1px;
+    white-space: nowrap;
+  }
+
+  .role {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .role.system { background: var(--blue-soft); color: var(--blue); }
+  .role.deepseek { background: var(--purple-soft); color: var(--purple); }
+  .role.codex { background: var(--orange-soft); color: var(--orange); }
+  .role.feishu { background: var(--green-soft); color: var(--green); }
+  .role.jianying { background: var(--navy); color: #FFFFFF; }
+  .role.gate { background: var(--orange); color: #FFFFFF; }
+
+  .step ul {
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step li {
+    position: relative;
+    padding-left: 19px;
+    color: #344052;
+    font-size: 20px;
+    line-height: 1.38;
+    white-space: nowrap;
+  }
+
+  .step li + li { margin-top: 2px; }
+
+  .step li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #909AA9;
+  }
+
+  .shared-step li { font-size: 19px; line-height: 1.42; }
+
+  .shared-step code {
+    font-family: "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace;
+    font-size: 17px;
+    color: var(--blue);
+    background: #F2F5FB;
+    border-radius: 5px;
+    padding: 2px 5px;
+  }
+
+  .fork {
+    position: relative;
+    height: 104px;
+  }
+
+  .fork svg {
+    position: absolute;
+    inset: 0;
+    width: 2240px;
+    height: 104px;
+    overflow: visible;
+  }
+
+  .fork-tag {
+    position: absolute;
+    left: 50%;
+    top: 19px;
+    transform: translateX(-50%);
+    height: 28px;
+    padding: 0 14px;
+    border: 1px solid #D4D9E1;
+    border-radius: 999px;
+    background: var(--bg);
+    color: #6A7484;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 26px;
+    white-space: nowrap;
+  }
+
+  .lanes {
+    display: flex;
+    justify-content: space-between;
+    height: 900px;
+  }
+
+  .lane {
+    position: relative;
+    width: 1060px;
+    height: 900px;
+    padding: 0 40px 18px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: rgba(255, 254, 251, 0.82);
+    box-shadow: 0 12px 28px rgba(12, 27, 44, 0.04);
+    overflow: hidden;
+  }
+
+  .lane::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+  }
+
+  .lane.template::before { background: var(--orange); }
+  .lane.production::before { background: var(--green); }
+
+  .lane-head {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    height: 78px;
+  }
+
+  .lane-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  .lane.template .lane-badge { background: var(--orange); }
+  .lane.production .lane-badge { background: var(--green); }
+
+  .lane-title-wrap { display: flex; flex-direction: column; gap: 3px; }
+
+  .lane-title {
+    font-size: 29px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+  }
+
+  .lane-subtitle {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .lane-body {
+    display: flex;
+    flex-direction: column;
+    height: 800px;
+    padding-top: 4px;
+  }
+
+  .v-arrow {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .v-arrow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 6px;
+    width: 0;
+    border-left: 2px solid var(--line);
+    transform: translateX(-1px);
+  }
+
+  .v-arrow::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 7px solid var(--line);
+  }
+
+  .lane.template .v-arrow { height: 22px; }
+  .lane.production .v-arrow { height: 16px; }
+
+  .lane-step {
+    flex: 0 0 auto;
+  }
+
+  .template .lane-step {
+    height: 176px;
+    padding: 15px 22px 14px;
+  }
+
+  .template .lane-step.gate {
+    height: 204px;
+    border-color: #E8A886;
+    background: #FFF8F3;
+    border-left: 5px solid var(--orange);
+    padding-left: 18px;
+  }
+
+  .template .lane-step .step-title { font-size: 28px; }
+  .template .lane-step li { font-size: 21px; line-height: 1.38; }
+
+  .production .lane-step {
+    height: 112px;
+    padding: 10px 22px 10px;
+  }
+
+  .production .lane-step.gate {
+    height: 140px;
+    border-color: #E8A886;
+    background: #FFF8F3;
+    border-left: 5px solid var(--orange);
+    padding-left: 18px;
+  }
+
+  .production .lane-step .step-head { min-height: 29px; }
+  .production .lane-step .idx { height: 29px; min-width: 29px; border-radius: 9px; font-size: 15px; padding: 0 7px; }
+  .production .lane-step .step-title { font-size: 25px; }
+  .production .lane-step .role { height: 25px; padding: 0 9px; font-size: 14px; }
+  .production .lane-step ul { margin-top: 5px; }
+  .production .lane-step li { font-size: 19px; line-height: 1.32; }
+  .production .lane-step li + li { margin-top: 0; }
+
+  .lane.template .idx, .lane.template .v-arrow { --unused: 0; }
+  .lane.template .step:not(.gate) .idx { background: var(--orange-soft); color: var(--orange); }
+  .lane.production .step:not(.gate) .idx { background: var(--green-soft); color: var(--green); }
+  .lane .step.gate .idx { background: var(--orange); color: #FFFFFF; }
+
+  .lane.template .step:not(.gate) .step-head .role.deepseek { background: var(--purple-soft); color: var(--purple); }
+  .lane.template .step:not(.gate) .step-head .role.codex { background: var(--orange-soft); color: var(--orange); }
+  .lane.production .step:not(.gate) .step-head .role.jianying { background: var(--navy); color: #fff; }
+
+  footer {
+    height: 100px;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 9px;
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 25px;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    color: #4C5767;
+    font-size: 18px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+  }
+
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .legend-dot.blue { background: var(--blue); }
+  .legend-dot.purple { background: var(--purple); }
+  .legend-dot.orange { background: var(--orange); }
+  .legend-dot.green { background: var(--green); }
+  .legend-dot.navy { background: var(--navy); }
+
+  .source {
+    color: #87909E;
+    font-size: 16px;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }
+
+  .boundary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+  }
+
+  .boundary strong {
+    color: #FFB48F;
+    font-weight: 800;
+  }
+
+  .boundary .status {
+    color: #B7C4D3;
+    font-size: 18px;
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div class="eyebrow">VIDEOFLOW 2.5 · 当前本地流程</div>
+    <div class="title-row">
+      <h1>视频号图文视频<span class="accent">自动生成</span>流程</h1>
+      <div class="header-meta">
+        <div class="meta-pills">
+          <span class="meta-pill">2026-12-22</span>
+          <span class="meta-pill primary">2.5 本地重建</span>
+        </div>
+        <p>人负责判断 · 系统负责重复劳动</p>
+      </div>
+    </div>
+    <p class="subtitle">版式与文案分离：原片拆解 → 飞书出稿 → 人工审核 → 按位换字 → 剪映人工复核</p>
+  </header>
+
+  <section class="shared">
+    <div class="section-head">
+      <div class="section-label"><span class="dot"></span>共用入口</div>
+      <div class="section-note">两条线都从同一条原片、同一份冻结原稿开始</div>
+    </div>
+    <div class="shared-row">
+      <article class="step shared-step">
+        <div class="step-head">
+          <span class="idx">01</span>
+          <span class="step-title">下载原片</span>
+          <span class="role system">系统 + 你</span>
+        </div>
+        <ul>
+          <li>专属下载夹监听；手动可投片</li>
+          <li>稳定 12 秒后归档</li>
+          <li>按内容去重，保留原件</li>
+        </ul>
+      </article>
+      <div class="h-arrow"></div>
+      <article class="step shared-step">
+        <div class="step-head">
+          <span class="idx">02</span>
+          <span class="step-title">2.5 本地重建</span>
+          <span class="role system">系统</span>
+        </div>
+        <ul>
+          <li>rea-video 分析、分镜、OCR、字位</li>
+          <li>本地去字底图，提取原音</li>
+          <li>生成可编辑草稿与原稿预览</li>
+        </ul>
+      </article>
+      <div class="h-arrow"></div>
+      <article class="step shared-step">
+        <div class="step-head">
+          <span class="idx">03</span>
+          <span class="step-title">原稿预览</span>
+          <span class="role jianying">剪映</span>
+        </div>
+        <ul>
+          <li>复制到剪映草稿库，不改冻结原稿</li>
+          <li><code>VF_&lt;任务号&gt;_原稿_revN</code></li>
+          <li>只是原文预览，不是换字副本</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="fork" aria-hidden="true">
+    <svg viewBox="0 0 2240 104" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow-head" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0,0 L12,6 L0,12 Z" fill="#B8C0CB"/>
+        </marker>
+      </defs>
+      <path d="M1120 0 V34 M530 34 H1710" fill="none" stroke="#B8C0CB" stroke-width="2"/>
+      <path d="M530 34 V100" fill="none" stroke="#B8C0CB" stroke-width="2" marker-end="url(#arrow-head)"/>
+      <path d="M1710 34 V100" fill="none" stroke="#B8C0CB" stroke-width="2" marker-end="url(#arrow-head)"/>
+      <circle cx="1120" cy="34" r="5" fill="#B8C0CB"/>
+      <circle cx="530" cy="34" r="5" fill="#B8C0CB"/>
+      <circle cx="1710" cy="34" r="5" fill="#B8C0CB"/>
+    </svg>
+    <div class="fork-tag">按任务类型分流</div>
+  </div>
+
+  <div class="lanes">
+    <section class="lane template">
+      <div class="lane-head">
+        <span class="lane-badge">A</span>
+        <div class="lane-title-wrap">
+          <div class="lane-title">模板制作线</div>
+          <div class="lane-subtitle">新增或内容变化原片 · 触发「更新视频了」</div>
+        </div>
+      </div>
+      <div class="lane-body">
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">A1</span>
+            <span class="step-title">DeepSeek 自动初建</span>
+            <span class="role deepseek">DEEPSEEK</span>
+          </div>
+          <ul>
+            <li>明确并核实 DeepSeek 模型，再启动</li>
+            <li>分析、分镜、OCR、底图、可编辑草稿</li>
+            <li>自动阶段最多标记「待精修」</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">A2</span>
+            <span class="step-title">逐条二次修改</span>
+            <span class="role codex">CODEX 人工</span>
+          </div>
+          <ul>
+            <li>清 OCR 乱码，核专名 / 日期 / 数字</li>
+            <li>拆页、拆层，规范命名和轨道</li>
+            <li>调版式与时间，留修改记录和对照</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">A3</span>
+            <span class="step-title">独立试填验收</span>
+            <span class="role jianying">剪映实机</span>
+          </div>
+          <ul>
+            <li>短文 / 长文、换行、溢出、残字</li>
+            <li>隐藏文字查底图，核对音画同步</li>
+            <li>保存 → 关闭 → 重开，查可编辑性</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step gate">
+          <div class="step-head">
+            <span class="idx">A4</span>
+            <span class="step-title">验收结论</span>
+            <span class="role gate">人工闸门</span>
+          </div>
+          <ul>
+            <li>通过 → 本地交付；批准后入库，供日常选用</li>
+            <li>不通过 → 回 A2；程序问题交 DeepSeek 修复</li>
+            <li>默认只做本地试填，不写飞书、不发布</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="lane production">
+      <div class="lane-head">
+        <span class="lane-badge">B</span>
+        <div class="lane-title-wrap">
+          <div class="lane-title">日常生产线</div>
+          <div class="lane-subtitle">日常出片 · 已有母版或单次参考</div>
+        </div>
+      </div>
+      <div class="lane-body">
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">B1</span>
+            <span class="step-title">选母版，看原稿</span>
+            <span class="role feishu">飞书 + 你</span>
+          </div>
+          <ul>
+            <li>原稿预览在剪映；从母版库选结构一致的母版</li>
+            <li>结构不同禁止套用；也可不选母版</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">B2</span>
+            <span class="step-title">DS文案 出稿</span>
+            <span class="role feishu">飞书 AI</span>
+          </div>
+          <ul>
+            <li>唯一 AI 出稿字段；空值等待，不回退旧列</li>
+            <li>改稿输入：文字位清单 + 原文 + 事实 + 要求</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">B3</span>
+            <span class="step-title">审核快照</span>
+            <span class="role system">系统</span>
+          </div>
+          <ul>
+            <li>在「VF2文案核对」逐行改标题 / 正文</li>
+            <li>改字、改稿或换母版，旧快照与批准作废</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step gate">
+          <div class="step-head">
+            <span class="idx">B4</span>
+            <span class="step-title">人工审核决定</span>
+            <span class="role gate">人工闸门</span>
+          </div>
+          <ul>
+            <li>通过：在「VF2审核快照」填状态=通过、审核人、决定时间</li>
+            <li>退回：待改稿 → 新一轮 DS文案</li>
+            <li>未人工通过，不生成换字草稿</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">B5</span>
+            <span class="step-title">按位换字生成副本</span>
+            <span class="role system">系统 → 剪映</span>
+          </div>
+          <ul>
+            <li>只换已批准的文字位，版式与素材不动</li>
+            <li>超宽 / 超行 →「排版待调整」；否则生成副本并通知</li>
+          </ul>
+        </article>
+        <div class="v-arrow"></div>
+        <article class="step lane-step">
+          <div class="step-head">
+            <span class="idx">B6</span>
+            <span class="step-title">人工复核 → 人工发布</span>
+            <span class="role jianying">剪映 + 你</span>
+          </div>
+          <ul>
+            <li>JY_VERIFY_PENDING 必须人工在剪映实机验收</li>
+            <li>核对事实、音画与可编辑性后人工发布</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-meta">
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot blue"></span>系统自动</span>
+        <span class="legend-item"><span class="legend-dot purple"></span>DeepSeek 初建</span>
+        <span class="legend-item"><span class="legend-dot orange"></span>人工判断</span>
+        <span class="legend-item"><span class="legend-dot green"></span>飞书协作</span>
+        <span class="legend-item"><span class="legend-dot navy"></span>剪映交付</span>
+      </div>
+      <div class="source">依据：视频更新与模板制作流程 · 2.5 本地重建 · 四片联调记录</div>
+    </div>
+    <div class="boundary">
+      <div><strong>边界：</strong>不代审 · 不改线上监听 · 不自动发布 · 文件落盘不等于剪映实机验收</div>
+      <div class="status">2.5 已跑通至换字草稿；剪映实机验收与线上切换仍待确认</div>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

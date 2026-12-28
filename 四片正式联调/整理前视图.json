@@ -1,0 +1,141 @@
+{
+  "fields": {
+    "任务编号": "fldksK8Dz7",
+    "进度": "fldEtHAnqX",
+    "人工审查": "fldiDqhM8o",
+    "改稿要求": "fldE1OgvGd",
+    "输出文案": "fldbR0wJkd",
+    "预览位置": "fldZmhEhbC",
+    "草稿位置": "fld7Fikwkr",
+    "核查提示": "fldMqTO3pU",
+    "问题": "fldhMBS24u",
+    "指定版式": "fldMJKKjV2",
+    "模板处理": "fldWLP465M",
+    "套用模板编号": "fldheiZEmk",
+    "模板备注": "fldM7lnvXc",
+    "模板返工要求": "fldRDwDTXc",
+    "参考原文": "fldHbJopzn",
+    "事实依据": "fldRyGC79T",
+    "写作轮次": "fldL6RJmeV",
+    "DS文案": "fldHE1uqWS",
+    "DS文案.输出结果": "fldVYigYQJ",
+    "推荐结构": "fld4kMa3B8",
+    "使用模板": "fldZd6y963",
+    "人工文案": "fldcprzh44",
+    "来源": "fldmp4Tj43",
+    "转发": "flda0oY75M",
+    "评论": "fldh7ozqoT",
+    "分镜图": "fldqj54mjm",
+    "改稿输入": "fldDmMpany",
+    "改稿结果": "fldYUolvy2",
+    "核实说明": "fldOlzl9Ut",
+    "文案审核": "fldRVP8XvM",
+    "母版处理": "fldwDH68k0",
+    "指定母版": "fldkz7IFSr",
+    "问题诊断": "fldOjL1FL7",
+    "请求编号": "fldLScpF46",
+    "母版编号": "fldIA95TtE",
+    "文字位清单": "flduxqwC63",
+    "快照记录": "fldDGLunyt",
+    "原稿位置": "fld9OwrADJ"
+  },
+  "views": {
+    "vewKYPBRAA": {},
+    "vewhNrcH4h": {
+      "filter_info": {
+        "condition_omitted": null,
+        "conditions": [
+          {
+            "condition_id": "conmsBehO8",
+            "field_id": "fldRVP8XvM",
+            "field_type": 3,
+            "operator": "is",
+            "value": "[\"opt3IC9laY\"]"
+          },
+          {
+            "condition_id": "conmsBehO8",
+            "field_id": "fldRVP8XvM",
+            "field_type": 3,
+            "operator": "is",
+            "value": "[\"opt4Dy62VG\"]"
+          },
+          {
+            "condition_id": "conmsBehO8",
+            "field_id": "fldRVP8XvM",
+            "field_type": 3,
+            "operator": "is",
+            "value": "[\"optH7LnuLq\"]"
+          },
+          {
+            "condition_id": "conmsBehO8",
+            "field_id": "fldEtHAnqX",
+            "field_type": 1,
+            "operator": "is",
+            "value": "[\"待改稿\"]"
+          },
+          {
+            "condition_id": "conmsBehO8",
+            "field_id": "fldEtHAnqX",
+            "field_type": 1,
+            "operator": "is",
+            "value": "[\"待补文案\"]"
+          }
+        ],
+        "conjunction": "or"
+      },
+      "hidden_fields": [
+        "fldDmMpany",
+        "fldL6RJmeV",
+        "fldqj54mjm",
+        "fldHE1uqWS",
+        "fldMJKKjV2",
+        "flda0oY75M",
+        "fldheiZEmk",
+        "fldRyGC79T",
+        "fld4kMa3B8",
+        "fldcprzh44",
+        "fldh7ozqoT",
+        "fldZd6y963",
+        "fldWLP465M",
+        "fldVYigYQJ",
+        "fldMqTO3pU",
+        "fldRDwDTXc",
+        "fldYUolvy2",
+        "fldM7lnvXc"
+      ],
+      "hierarchy_config": null
+    },
+    "vewLudYaa9": {
+      "filter_info": null,
+      "hidden_fields": [
+        "fldYUolvy2",
+        "fldDmMpany",
+        "fld4kMa3B8",
+        "fldM7lnvXc",
+        "fldiDqhM8o",
+        "fldh7ozqoT",
+        "fldRyGC79T",
+        "fldheiZEmk",
+        "fldLScpF46",
+        "fldRDwDTXc",
+        "fldZd6y963",
+        "fldMJKKjV2",
+        "fldE1OgvGd",
+        "fldZmhEhbC",
+        "fldL6RJmeV",
+        "fldWLP465M",
+        "fldqj54mjm",
+        "flduxqwC63",
+        "fldMqTO3pU",
+        "fldRVP8XvM",
+        "fldVYigYQJ",
+        "fldmp4Tj43",
+        "fldOlzl9Ut",
+        "fldcprzh44",
+        "flda0oY75M",
+        "fldHE1uqWS"
+      ],
+      "hierarchy_config": null
+    }
+  }
+}
